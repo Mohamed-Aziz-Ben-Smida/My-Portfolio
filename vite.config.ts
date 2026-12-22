@@ -3,11 +3,11 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 const isGhPages = process.env.GITHUB_PAGES === 'true';
-const base = isGhPages ? '/My-Potfolio/' : '/';
+const base = isGhPages ? '/My-Portfolio/' : '/';
 
 /**
  * Automatically prefixes root-relative /assets/ and /cv/ paths with Vite's `base`
- * when deploying to a GitHub Pages subpath (e.g. /My-Potfolio/).
+ * when deploying to a GitHub Pages subpath (e.g. /My-Portfolio/).
  */
 function prefixBasePaths(targetBase: string): Plugin {
   return {

@@ -18,4 +18,4 @@ npm run dev
 Automated deployment is configured via `.github/workflows/deploy.yml`:
 1. Open repository **Settings → Pages**.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Push to `main` to build with `GITHUB_PAGES=true` and publish to `https://mouhamedazizbensmida.github.io/My-Potfolio/`.
+3. Push to `main` to build with `GITHUB_PAGES=true` and publish to `https://mouhamedazizbensmida.github.io/My-Portfolio/`.
