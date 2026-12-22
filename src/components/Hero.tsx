@@ -1,0 +1,342 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Lang, PROFILE, UI_COPY } from '../data/portfolio';
+
+import { PortraitThreeStage } from './PortraitThreeStage';
+
+export function Hero({
+  lang,
+  theme,
+  onPortraitReady,
+}: {
+  lang: Lang;
+  theme: 'light' | 'dark';
+  onPortraitReady?: () => void;
+}) {
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [clock, setClock] = useState('');
+  const [chanceReply, setChanceReply] = useState<'pending' | 'yes' | 'no'>('pending');
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setRoleIdx((i) => (i + 1) % PROFILE.roles[lang].length);
+    }, 2800);
+    return () => clearInterval(id);
+  }, [lang]);
+
+  useEffect(() => {
+    const tick = () => {
+      try {
+        setClock(
+          new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Africa/Tunis',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+          }).format(new Date())
+        );
+      } catch {
+        setClock('');
+      }
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <section
+      id="top"
+      className="relative flex min-h-[88vh] items-center overflow-hidden px-4 pb-10 pt-24 sm:px-6 lg:min-h-[92vh] lg:pb-12 lg:pt-28"
+    >
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.08fr_1fr] lg:gap-6">
+        <div className="relative z-10 min-w-0">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-6 flex flex-wrap items-center gap-2.5"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#354E6E]/25 bg-white/85 px-3.5 py-1 text-xs font-semibold text-[#101826] shadow-sm dark:border-[#7B97B8]/30 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE]">
+              {PROFILE.availability[lang]}
+            </span>
+            {clock && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B7BBC4]/70 bg-white/75 px-3 py-1 font-mono text-[11px] font-medium text-[#2E3745] shadow-sm dark:border-[#2E3745] dark:bg-[#161F2E]/70 dark:text-[#B7BBC4]">
+                <i className="fa-regular fa-clock text-[#354E6E] dark:text-[#7B97B8]" />
+                {UI_COPY.hero.tunisTime[lang]} · {clock}
+              </span>
+            )}
+          </motion.div>
+
+          <div className="overflow-hidden">
+            <motion.h1
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-[#101826] sm:text-6xl lg:text-[4.35rem] dark:text-white"
+            >
+              {PROFILE.firstName}
+            </motion.h1>
+          </div>
+          <div className="overflow-hidden pb-1">
+            <motion.div
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-4xl font-bold leading-[1.02] tracking-tight text-gradient-brand sm:text-6xl lg:text-[4.35rem]"
+            >
+              {PROFILE.lastName}
+            </motion.div>
+          </div>
+
+          <div className="mt-5 flex h-9 items-center overflow-hidden font-mono text-sm font-semibold text-[#354E6E] sm:text-base dark:text-[#8FA9C7]">
+            <span className="mr-2.5 text-[#101826] dark:text-[#B7BBC4]">&gt;</span>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={roleIdx}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block"
+              >
+                {PROFILE.roles[lang][roleIdx]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 max-w-xl text-base leading-relaxed text-[#2E3745] sm:text-lg dark:text-[#C5CAD3]"
+          >
+            {PROFILE.tagline[lang]}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24 }}
+            className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] font-medium text-[#5A626D] dark:text-[#86898E]"
+          >
+            <span>{UI_COPY.hero.gradLabel[lang]}</span>
+            <span className="text-[#B7BBC4] dark:text-[#354E6E]">·</span>
+            <span>{PROFILE.location[lang]}</span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.26 }}
+            className="mt-3.5 flex flex-wrap items-center gap-2"
+          >
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7B8288]">
+              {UI_COPY.bento.languagesLabel[lang]}:
+            </span>
+            {UI_COPY.bento.languages[lang].map((l) => (
+              <span
+                key={l}
+                className="rounded-full border border-[#B7BBC4]/70 bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-[#222A3C] shadow-xs dark:border-[#2E3745] dark:bg-[#161F2E]/85 dark:text-[#C5CAD3]"
+              >
+                {l}
+              </span>
+            ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 flex flex-wrap items-center gap-3.5"
+          >
+            <a
+              href="#work"
+              className="group inline-flex items-center gap-2.5 rounded-2xl bg-[#101826] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#101826]/20 transition hover:bg-[#222A3C] active:scale-[0.98] dark:bg-[#F2F4F7] dark:text-[#101826] dark:shadow-black/30 dark:hover:bg-[#DCE2EA]"
+            >
+              <span>{UI_COPY.hero.exploreWork[lang]}</span>
+              <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" />
+            </a>
+            <a
+              href={lang === 'en' ? PROFILE.cvFiles.enAts : PROFILE.cvFiles.frAts}
+              download={(lang === 'en' ? PROFILE.cvFiles.enAts : PROFILE.cvFiles.frAts).split('/').pop()}
+              className="inline-flex items-center gap-2 rounded-2xl border border-[#B7BBC4] bg-white px-5 py-3.5 text-sm font-semibold text-[#101826] shadow-sm transition hover:border-[#222A3C] hover:bg-[#F8F9FB] dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#F2F4F7] dark:hover:border-[#7B97B8]"
+            >
+              <i className="fa-solid fa-file-pdf text-[#354E6E] dark:text-[#7B97B8]" />
+              <span>{lang === 'en' ? 'Download CV (PDF)' : 'Télécharger CV (PDF)'}</span>
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B7BBC4] bg-white text-[#222A3C] shadow-sm transition hover:border-[#354E6E] hover:text-[#101826] dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
+            >
+              <i className="fa-brands fa-linkedin-in text-base" />
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email"
+              className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B7BBC4] bg-white text-[#222A3C] shadow-sm transition hover:border-[#354E6E] hover:text-[#101826] dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
+            >
+              <i className="fa-regular fa-envelope text-base" />
+            </a>
+          </motion.div>
+
+          <motion.a
+            href="#technologies"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.7 }}
+            className="mt-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#7B8288] transition hover:text-[#101826] dark:hover:text-[#F2F4F7]"
+          >
+            <i className="fa-solid fa-arrow-down-long animate-bounce text-[#222A3C] dark:text-[#7B97B8]" />
+            {UI_COPY.hero.scrollHint[lang]}
+          </motion.a>
+        </div>
+
+        {/* Frameless Three.js interactive portrait stage with transparent cutout */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="relative flex justify-center lg:justify-end"
+        >
+          <div className="relative w-full max-w-[440px] sm:max-w-[500px] lg:-mr-10 lg:max-w-[590px]">
+            <PortraitThreeStage
+              theme={theme}
+              isSmiling={chanceReply === 'yes'}
+              onReady={onPortraitReady}
+            />
+
+            {/* Interactive recruitment meeting dialog anchored cleanly below the portrait fade */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              role="dialog"
+              aria-label={lang === 'en' ? 'Interview invitation' : 'Invitation entretien'}
+              className={`relative z-20 mx-auto -mt-5 w-full max-w-[388px] rounded-2xl border px-4 py-3.5 shadow-lg backdrop-blur-xl transition-colors duration-300 ${
+                chanceReply === 'yes'
+                  ? 'border-[#354E6E]/40 bg-white/92 shadow-[#354E6E]/15 dark:border-[#7B97B8]/50 dark:bg-[#132033]/92 dark:shadow-black/45'
+                  : 'border-[#B7BBC4]/75 bg-white/88 shadow-[#101826]/10 dark:border-[#2E3745] dark:bg-[#101826]/88 dark:shadow-black/40'
+              }`}
+            >
+              <AnimatePresence mode="wait">
+                {chanceReply === 'pending' && (
+                  <motion.div
+                    key="pending"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <div className="flex items-center justify-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#354E6E] dark:text-[#8FA9C7]">
+                      <i className="fa-regular fa-handshake text-[11px]" />
+                      <span>{lang === 'en' ? 'Next Step' : 'Prochaine Étape'}</span>
+                    </div>
+                    <p className="mt-1 text-center font-display text-[13.5px] font-semibold text-[#101826] dark:text-white">
+                      {lang === 'en'
+                        ? 'Could I be a fit for your team?'
+                        : 'Un profil pour votre équipe ?'}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setChanceReply('yes')}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#101826] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#222A3C] active:scale-[0.97] dark:bg-[#F2F4F7] dark:text-[#101826] dark:hover:bg-white"
+                      >
+                        <i className="fa-regular fa-calendar text-[11px]" />
+                        <span>{lang === 'en' ? "Let's Meet" : 'Échanger'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setChanceReply('no')}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#B7BBC4] bg-[#F1F3F6] px-3.5 py-1.5 text-xs font-semibold text-[#2E3745] transition hover:border-[#354E6E] hover:text-[#101826] active:scale-[0.97] dark:border-[#2E3745] dark:bg-[#161F2E] dark:text-[#B7BBC4] dark:hover:border-[#7B97B8] dark:hover:text-white"
+                      >
+                        <span>{lang === 'en' ? 'Explore Work' : 'Découvrir'}</span>
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+
+                {chanceReply === 'yes' && (
+                  <motion.div
+                    key="yes"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24 }}
+                    className="text-center"
+                  >
+                    <div className="flex items-center justify-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#354E6E] dark:text-[#93B8E8]">
+                      <i className="fa-solid fa-circle-check text-[11px]" />
+                      <span>{lang === 'en' ? 'Looking Forward to It' : 'Au plaisir d’échanger'}</span>
+                    </div>
+                    <p className="mt-1 font-display text-[13.5px] font-semibold text-[#101826] dark:text-white">
+                      {lang === 'en'
+                        ? 'Great to hear. Feel free to reach out anytime.'
+                        : 'Ravi de l’apprendre. N’hésitez pas à me contacter.'}
+                    </p>
+                    <div className="mt-3 flex items-center justify-center gap-2">
+                      <a
+                        href="#contact"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#101826] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#222A3C] dark:bg-[#F2F4F7] dark:text-[#101826] dark:hover:bg-white"
+                      >
+                        <i className="fa-regular fa-envelope text-[11px]" />
+                        <span>{lang === 'en' ? 'Get in Touch' : 'Me contacter'}</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setChanceReply('pending')}
+                        aria-label={lang === 'en' ? 'Reset prompt' : 'Réinitialiser'}
+                        title={lang === 'en' ? 'Reset' : 'Réinitialiser'}
+                        className="flex h-7 w-7 items-center justify-center rounded-xl border border-[#DCE1E8] bg-[#F1F3F6] text-[11px] text-[#5A626D] transition hover:border-[#354E6E] hover:text-[#101826] dark:border-[#2E3745] dark:bg-[#161F2E] dark:text-[#9FA6B0] dark:hover:border-[#7B97B8] dark:hover:text-white"
+                      >
+                        <i className="fa-solid fa-rotate-left" />
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+
+                {chanceReply === 'no' && (
+                  <motion.div
+                    key="no"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22 }}
+                    className="text-center"
+                  >
+                    <p className="font-display text-[13px] font-semibold text-[#101826] dark:text-white">
+                      {lang === 'en'
+                        ? 'No problem. Explore my case studies first.'
+                        : 'Pas de souci. Parcourez d’abord mes projets.'}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                      <a
+                        href="#work"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#B7BBC4] bg-[#F1F3F6] px-3.5 py-1.5 text-xs font-semibold text-[#101826] transition hover:border-[#354E6E] dark:border-[#2E3745] dark:bg-[#161F2E] dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
+                      >
+                        <i className="fa-solid fa-arrow-down text-[10px]" />
+                        <span>{lang === 'en' ? 'Explore Work' : 'Découvrir'}</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setChanceReply('yes')}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#101826] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#222A3C] dark:bg-[#F2F4F7] dark:text-[#101826] dark:hover:bg-white"
+                      >
+                        <i className="fa-regular fa-calendar text-[11px]" />
+                        <span>{lang === 'en' ? "Let's Meet" : 'Échanger'}</span>
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

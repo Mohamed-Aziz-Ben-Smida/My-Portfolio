@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Portrait-Derived Brand Palette: Suit Navy (#101826), Lapel (#222A3C), Tie Slate (#2E3745 / #354E6E), Backdrop Gray (#7B8288 / #86898E), Collar (#B7BBC4 / #F2F4F7) */
+  --color-suit: #101826;
+  --color-lapel: #222a3c;
+  --color-tie: #2e3745;
+  --color-steel: #354e6e;
+  --color-steel-light: #7b97b8;
+  --color-backdrop: #7b8288;
+  --color-collar: #b7bbc4;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f1f3f6;
+  --text: #101826;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #0b1018;
+  --text: #f2f4f7;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  scroll-behavior: auto;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Subtle architectural dot grid */
+.bg-grid {
+  background-image: radial-gradient(rgba(16, 24, 38, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html.dark .bg-grid {
+  background-image: radial-gradient(rgba(183, 187, 196, 0.11) 1px, transparent 1px);
+}
+
+/* Glass Bento surface: Collar White & Studio Gray in Light; Suit Navy in Dark */
+.bento-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(241, 243, 246, 0.92));
+  border: 1px solid rgba(34, 42, 60, 0.11);
+  border-radius: 1.35rem;
+  box-shadow: 0 12px 34px -22px rgba(16, 24, 38, 0.2), 0 1px 2px rgba(16, 24, 38, 0.04);
+  backdrop-filter: blur(14px);
+  transition: border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms ease;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(53, 78, 110, 0.1),
+    rgba(123, 130, 136, 0.06) 42%,
+    transparent 70%
+  );
+}
+
+.bento-card:hover {
+  border-color: rgba(53, 78, 110, 0.38);
+  box-shadow: 0 20px 44px -24px rgba(16, 24, 38, 0.26), 0 0 0 1px rgba(53, 78, 110, 0.1);
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+html.dark .bento-card {
+  background: linear-gradient(155deg, rgba(22, 31, 46, 0.78), rgba(11, 16, 24, 0.92));
+  border: 1px solid rgba(183, 187, 196, 0.14);
+  box-shadow: none;
+}
+
+html.dark .bento-card::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(123, 151, 184, 0.14),
+    rgba(134, 137, 142, 0.05) 40%,
+    transparent 70%
+  );
+}
+
+html.dark .bento-card:hover {
+  border-color: rgba(123, 151, 184, 0.42);
+  box-shadow: 0 18px 48px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(123, 151, 184, 0.12);
+}
+
+/* Infinite marquee */
+@keyframes marquee-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 38s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -32; }
+}
+
+.flow-dash {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 1.4s linear infinite;
+}
+
+@keyframes aurora-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -18px, 0) scale(1.06); }
+}
+
+.aurora-blob {
+  animation: aurora-float 16s ease-in-out infinite;
+}
+
+.aurora-blob-alt {
+  animation: aurora-float 21s ease-in-out infinite reverse;
+}
+
+/* Gradient headline: Suit Navy -> Tie Slate -> Steel Blue */
+.text-gradient-brand {
+  background: linear-gradient(115deg, #101826 0%, #2e3f5b 52%, #4a6b8c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .text-gradient-brand {
+  background: linear-gradient(115deg, #f2f4f7 0%, #b7bbc4 45%, #7b97b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Single-tone structural skeleton shimmer (frontend-perf-skeleton-cache) */
+@keyframes portfolio-shimmer {
+  0%, 100% {
+    background-color: #e2e7ee;
+    opacity: 0.72;
+  }
+  50% {
+    background-color: #cfd7e2;
+    opacity: 1;
+  }
+}
+
+@keyframes portfolio-shimmer-dark {
+  0%, 100% {
+    background-color: #182233;
+    opacity: 0.72;
+  }
+  50% {
+    background-color: #243248;
+    opacity: 1;
+  }
+}
+
+.skeleton-shimmer {
+  background-color: #e2e7ee;
+  animation: portfolio-shimmer 1.4s ease-in-out infinite;
+}
+
+html.dark .skeleton-shimmer {
+  background-color: #182233;
+  animation: portfolio-shimmer-dark 1.4s ease-in-out infinite;
+}
+
+/* Portrait stage now uses a true transparent cutout PNG */
+.portrait-cutout-img {
+  filter: drop-shadow(0 26px 40px rgba(16, 24, 38, 0.16));
+}
+
+html.dark .portrait-cutout-img {
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.52));
+}
+
+.mask-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .flow-dash,
+  .aurora-blob,
+  .aurora-blob-alt,
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar { width: 7px; height: 4px; }
+::-webkit-scrollbar-track { background: #e8ecf1; }
+::-webkit-scrollbar-thumb { background: #b7bbc4; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #7b8288; }
+html.dark ::-webkit-scrollbar-track { background: #0b1018; }
+html.dark ::-webkit-scrollbar-thumb { background: #222a3c; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #354e6e; }
+
+.thumb-strip-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #b7bbc4 transparent;
+}
+.thumb-strip-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.thumb-strip-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thumb-strip-scroll::-webkit-scrollbar-thumb {
+  background: #b7bbc4;
+  border-radius: 999px;
+}
+.thumb-strip-scroll::-webkit-scrollbar-thumb:hover {
+  background: #7b8288;
+}
+html.dark .thumb-strip-scroll {
+  scrollbar-color: #354e6e transparent;
+}
+html.dark .thumb-strip-scroll::-webkit-scrollbar-thumb {
+  background: #354e6e;
+}
+html.dark .thumb-strip-scroll::-webkit-scrollbar-thumb:hover {
+  background: #7b97b8;
+}

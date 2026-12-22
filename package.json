@@ -1,0 +1,34 @@
+{
+    "name": "my-potfolio",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "preview": "vite preview --port 4173 --host 127.0.0.1",
+        "build": "vite build",
+        "dev": "vite"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "dependencies": {
+        "@fortawesome/fontawesome-free": "^7.3.1",
+        "@types/three": "^0.188.0",
+        "devicon": "^2.18.0",
+        "framer-motion": "^15.0.3",
+        "lenis": "^1.3.32",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "three": "^0.188.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "tailwindcss": "^4.3.5",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5"
+    }
+}
