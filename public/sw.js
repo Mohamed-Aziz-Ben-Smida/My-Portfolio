@@ -147,18 +147,18 @@ self.addEventListener('fetch', (event) => {
 });
 
 async function cacheFirst(req, cacheName) {
-  const exact = await caches.match(req, { ignoreSearch: false });
+  const cache = await caches.open(cacheName);
+  const exact = await cache.match(req, { ignoreSearch: false });
   if (exact) return exact;
 
   try {
     const resp = await fetch(req);
     if (resp && (resp.ok || resp.type === 'opaque')) {
-      const cache = await caches.open(cacheName);
       cache.put(req, resp.clone());
     }
     return resp;
   } catch {
-    const fallback = await caches.match(req, { ignoreSearch: true });
+    const fallback = await cache.match(req, { ignoreSearch: true });
     if (fallback) return fallback;
     return new Response('', { status: 504, statusText: 'Offline' });
   }

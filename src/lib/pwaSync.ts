@@ -9,9 +9,39 @@ const CHANNEL_NAME = 'portfolio-sync';
 const STORAGE_KEY = 'portfolio:sync-event';
 const VERSION_CHECK_INTERVAL_MS = 5 * 60 * 1000;
 
+const SHELL_PREFIX = 'portfolio-shell-';
+
 let activeRegistration: ServiceWorkerRegistration | null = null;
 let reloadPending = false;
+let didReload = false;
+let fallbackReloadTimer: number | undefined;
 let broadcast: BroadcastChannel | null = null;
+
+function triggerReloadOnce() {
+  if (didReload) return;
+  didReload = true;
+  if (fallbackReloadTimer !== undefined) {
+    window.clearTimeout(fallbackReloadTimer);
+    fallbackReloadTimer = undefined;
+  }
+  window.location.reload();
+}
+
+async function clearOldShellCacheAndReload() {
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((key) => key === `${SHELL_PREFIX}${__APP_VERSION__}`)
+          .map((key) => caches.delete(key))
+      );
+    }
+  } catch {
+    // Proceed with reload even if Cache API is unavailable
+  }
+  triggerReloadOnce();
+}
 
 function broadcastMessage(payload: { type: string; version?: string }) {
   try {
@@ -27,15 +57,22 @@ function broadcastMessage(payload: { type: string; version?: string }) {
 }
 
 export function applyPendingUpdate(setApplying?: () => void) {
+  if (reloadPending) return;
   setApplying?.();
   reloadPending = true;
+
   if (activeRegistration?.waiting) {
     activeRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
     broadcastMessage({ type: 'RELOAD_ALL' });
+    // Safety fallback: never leave the spinner stuck if controllerchange does not fire
+    fallbackReloadTimer = window.setTimeout(() => {
+      void clearOldShellCacheAndReload();
+    }, 1000);
     return;
   }
+
   broadcastMessage({ type: 'RELOAD_ALL' });
-  window.location.reload();
+  void clearOldShellCacheAndReload();
 }
 
 export function initPwaSync(onStateChange: (next: Partial<PwaSyncState>) => void): () => void {
@@ -69,7 +106,7 @@ export function initPwaSync(onStateChange: (next: Partial<PwaSyncState>) => void
       triggerUpdateToast(msg.version);
     }
     if (msg.type === 'RELOAD_ALL') {
-      window.location.reload();
+      triggerReloadOnce();
     }
   };
 
@@ -167,13 +204,17 @@ export function initPwaSync(onStateChange: (next: Partial<PwaSyncState>) => void
 
   const onControllerChange = () => {
     if (reloadPending) {
-      window.location.reload();
+      triggerReloadOnce();
     }
   };
 
   const onSwMessage = (event: MessageEvent) => {
     if (!event.data || disposed) return;
     if (event.data.type === 'PORTFOLIO_ACTIVATED' && event.data.version && event.data.version !== __APP_VERSION__) {
+      if (reloadPending) {
+        triggerReloadOnce();
+        return;
+      }
       triggerUpdateToast(event.data.version);
     }
   };
@@ -218,6 +259,10 @@ export function initPwaSync(onStateChange: (next: Partial<PwaSyncState>) => void
     disposed = true;
     window.clearTimeout(initialTimer);
     window.clearTimeout(onlineToastTimer);
+    if (fallbackReloadTimer !== undefined) {
+      window.clearTimeout(fallbackReloadTimer);
+      fallbackReloadTimer = undefined;
+    }
     window.clearInterval(pollTimer);
     window.removeEventListener('online', onOnline);
     window.removeEventListener('offline', onOffline);

@@ -46,11 +46,28 @@ export function OfflineSyncBanner({ lang }: { lang: Lang }) {
             </span>
             <button
               type="button"
+              disabled={state.applyingUpdate}
               onClick={() => applyPendingUpdate(() => setState((s) => ({ ...s, applyingUpdate: true })))}
-              className="rounded-xl bg-white px-3 py-1 font-semibold text-[#101826] transition hover:bg-[#E6EBF1] dark:bg-[#101826] dark:text-white dark:hover:bg-[#222A3C]"
+              className="rounded-xl bg-white px-3 py-1 font-semibold text-[#101826] transition hover:bg-[#E6EBF1] disabled:cursor-wait disabled:opacity-80 dark:bg-[#101826] dark:text-white dark:hover:bg-[#222A3C]"
             >
-              {lang === 'en' ? 'Update' : 'Actualiser'}
+              {state.applyingUpdate
+                ? lang === 'en'
+                  ? 'Updating...'
+                  : 'Mise à jour...'
+                : lang === 'en'
+                  ? 'Update'
+                  : 'Actualiser'}
             </button>
+            {!state.applyingUpdate && (
+              <button
+                type="button"
+                aria-label={lang === 'en' ? 'Dismiss update notice' : 'Fermer'}
+                onClick={() => setState((s) => ({ ...s, updateReadyVersion: null }))}
+                className="flex h-6 w-6 items-center justify-center rounded-lg text-[#9FA6B0] transition hover:bg-white/10 hover:text-white dark:text-[#5A626D] dark:hover:bg-[#101826]/10 dark:hover:text-[#101826]"
+              >
+                <i className="fa-solid fa-xmark text-[10px]" />
+              </button>
+            )}
           </motion.div>
         )}
 
