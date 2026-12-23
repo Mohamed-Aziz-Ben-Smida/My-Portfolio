@@ -34,7 +34,6 @@ export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeSection, setActiveSection] = useState('');
-  const [fontsReady, setFontsReady] = useState(false);
   const [portraitReady, setPortraitReady] = useState(false);
   const [pageLoading, setPageLoading] = useState(true);
 
@@ -45,33 +44,17 @@ export default function App() {
     setPortraitReady(true);
   }, []);
 
-  // Wait for fonts + portrait readiness (safety cap at 950ms so splash never blocks visitors)
+  // Cap splash briefly (380ms) and never block on external Google Fonts CDN (uses display=swap)
   useEffect(() => {
-    let active = true;
-    const capTimer = window.setTimeout(() => {
-      if (active) setPageLoading(false);
-    }, 950);
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (active) setFontsReady(true);
-      });
-    } else {
-      setFontsReady(true);
-    }
-
-    return () => {
-      active = false;
-      window.clearTimeout(capTimer);
-    };
+    const capTimer = window.setTimeout(() => setPageLoading(false), 380);
+    return () => window.clearTimeout(capTimer);
   }, []);
 
   useEffect(() => {
-    if (fontsReady && portraitReady) {
-      const t = window.setTimeout(() => setPageLoading(false), 180);
-      return () => window.clearTimeout(t);
+    if (portraitReady) {
+      setPageLoading(false);
     }
-  }, [fontsReady, portraitReady]);
+  }, [portraitReady]);
 
   useEffect(() => {
     const root = document.documentElement;

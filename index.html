@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background:#F1F3F6">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,18 +8,50 @@
       name="description"
       content="Portfolio of Mohamed Aziz Ben Smida, Software Engineer specializing in Full-Stack development (Angular 18, Spring Boot 3, Node.js), DevOps/GitOps (Docker, Kubernetes, ArgoCD, Jenkins), and Applied AI."
     />
-    <meta name="theme-color" content="#F2F4F7" />
+    <meta name="theme-color" content="#F1F3F6" />
     <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
     <link rel="preload" as="image" href="%BASE_URL%assets/portrait-cutout.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="%BASE_URL%assets/portrait.webp" type="image/webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <style>
+      html,body{margin:0;background:#F1F3F6;color:#101826}
+      @keyframes bootSlide{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+      .boot-shell{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F1F3F6;padding:24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+      .boot-avatar{width:64px;height:64px;border-radius:16px;border:1px solid rgba(183,187,196,.8);background:#7B8288;overflow:hidden;box-shadow:0 20px 40px -15px rgba(16,24,38,.25)}
+      .boot-avatar img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+      .boot-name{margin-top:20px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#101826}
+      .boot-bar{margin-top:20px;width:192px;height:2.5px;border-radius:999px;background:#DCE1E8;overflow:hidden}
+      .boot-bar>div{width:50%;height:100%;border-radius:999px;background:linear-gradient(90deg,#101826,#354E6E,#7B8288);animation:bootSlide .95s ease-in-out infinite}
+    </style>
   </head>
   <body class="antialiased selection:bg-[#222A3C]/20 selection:text-[#101826] dark:selection:bg-[#7B97B8]/30 dark:selection:text-white">
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-shell" role="status" aria-label="Loading portfolio">
+        <div class="boot-avatar">
+          <img src="%BASE_URL%assets/portrait.webp" alt="Mohamed Aziz Ben Smida" width="64" height="64" />
+        </div>
+        <div class="boot-name">Mohamed Aziz Ben Smida</div>
+        <div class="boot-bar"><div></div></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

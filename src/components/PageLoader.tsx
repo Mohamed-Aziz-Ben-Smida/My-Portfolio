@@ -8,7 +8,7 @@ export function PageLoader({ visible, lang }: { visible: boolean; lang: Lang }) 
         <motion.div
           key="page-loader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] } }}
           role="status"
           aria-live="polite"
           aria-label={lang === 'en' ? 'Loading portfolio' : 'Chargement du portfolio'}
