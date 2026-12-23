@@ -79,7 +79,7 @@ export function Hero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-4 flex flex-nowrap items-center justify-center gap-1.5 sm:flex-wrap sm:gap-2.5 lg:mb-6 lg:justify-start"
+            className="mb-4 hidden items-center justify-center gap-1.5 sm:flex sm:flex-wrap sm:gap-2.5 lg:mb-6 lg:justify-start"
           >
             <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#354E6E]/25 bg-white/85 px-2 py-1 text-[9.5px] font-semibold text-[#101826] shadow-sm sm:gap-2 sm:px-3.5 sm:text-xs dark:border-[#7B97B8]/30 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE]">
               {PROFILE.availability[lang]}
