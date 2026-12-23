@@ -85,6 +85,15 @@ self.addEventListener('activate', (event) => {
           .filter((key) => key.startsWith(SHELL_PREFIX) && key !== SHELL_CACHE)
           .map((key) => caches.delete(key))
       );
+      if (keys.includes(MEDIA_CACHE)) {
+        const mediaCache = await caches.open(MEDIA_CACHE);
+        const reqs = await mediaCache.keys();
+        await Promise.all(
+          reqs
+            .filter((r) => /\.pdf(\?.*)?$/i.test(new URL(r.url).pathname))
+            .map((r) => mediaCache.delete(r))
+        );
+      }
       await self.clients.claim();
       const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       for (const client of clients) {
@@ -140,8 +149,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static JS/CSS/fonts go into SHELL_CACHE (version-scoped); images/SVGs/PDFs go into persistent MEDIA_CACHE
-  const isMedia = /\.(webp|png|jpe?g|svg|pdf|ico)(\?.*)?$/i.test(url.pathname);
+  // Static JS/CSS/fonts/PDFs go into version-scoped SHELL_CACHE so updated CV PDFs propagate immediately
+  const isMedia = /\.(webp|png|jpe?g|svg|ico)(\?.*)?$/i.test(url.pathname);
   const targetCache = isMedia ? MEDIA_CACHE : SHELL_CACHE;
   event.respondWith(cacheFirst(req, targetCache));
 });
