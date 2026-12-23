@@ -219,7 +219,7 @@ export function BentoOverview({ lang }: { lang: Lang }) {
                 className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#F1F3F6] p-3 dark:bg-[#090E17]"
               >
                 <img
-                  src="/assets/recommendation-letter-dpc.png"
+                  src="/assets/recommendation-letter-dpc.webp"
                   alt={lang === 'en' ? 'Signed recommendation letter from Nada Aziz, Digital Power Consulting' : 'Lettre de recommandation signée par Nada Aziz, Digital Power Consulting'}
                   className="mx-auto w-full rounded-lg border border-[#DCE1E8] bg-white shadow-sm"
                 />

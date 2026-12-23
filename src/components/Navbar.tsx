@@ -54,7 +54,7 @@ export function Navbar({ lang, setLang, theme, setTheme, activeSection }: Navbar
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#B7BBC4]/80 bg-[#7B8288] shadow-sm dark:border-[#7B97B8]/40 dark:bg-[#161F2E]">
             <img
-              src="/assets/portrait.png"
+              src="/assets/portrait.webp"
               alt="Mohamed Aziz Ben Smida"
               className="h-full w-full object-cover object-top"
             />

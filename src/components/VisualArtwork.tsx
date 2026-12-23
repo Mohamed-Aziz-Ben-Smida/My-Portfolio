@@ -87,7 +87,7 @@ function ProjectPreviewImage({ project, lang }: { project: ProjectItem; lang: La
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
-        className={`h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105 ${
+        className={`h-full w-full object-cover transition-[opacity,transform] duration-200 ease-out group-hover:scale-105 group-hover:duration-700 ${
           project.artwork === 'codtech-store' ? 'object-left-top' : 'object-top'
         } ${loaded ? 'opacity-100' : 'opacity-0'}`}
       />

@@ -22,7 +22,7 @@ export function PageLoader({ visible, lang }: { visible: boolean; lang: Lang }) 
           >
             <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[#B7BBC4]/80 bg-[#7B8288] shadow-2xl shadow-[#101826]/20 dark:border-[#7B97B8]/45 dark:bg-[#161F2E]">
               <img
-                src="/assets/portrait.png"
+                src="/assets/portrait.webp"
                 alt="Mohamed Aziz Ben Smida"
                 className="h-full w-full rounded-2xl object-cover object-top"
               />

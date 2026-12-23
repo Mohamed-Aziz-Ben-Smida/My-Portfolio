@@ -20,8 +20,8 @@ interface PortraitThreeStageProps {
  */
 export function PortraitThreeStage({
   theme,
-  src = '/assets/portrait-cutout.png',
-  smilingSrc = '/assets/portrait-smiling-cutout.png',
+  src = '/assets/portrait-cutout.webp',
+  smilingSrc = '/assets/portrait-smiling-cutout.webp',
   isSmiling = false,
   onReady,
 }: PortraitThreeStageProps) {
