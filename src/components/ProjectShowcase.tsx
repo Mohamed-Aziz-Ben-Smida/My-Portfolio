@@ -35,7 +35,7 @@ export function ProjectShowcase({
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#354E6E] dark:text-[#8FA9C7]">
               {copy.eyebrow[lang]}
             </span>
-            <h2 className="mt-2.5 text-center font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl md:text-left dark:text-white">
+            <h2 className="mt-2.5 text-balance text-center font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl md:text-left dark:text-white">
               {copy.title[lang]}
             </h2>
             <p className="mt-2.5 max-w-xl text-justify text-sm leading-relaxed text-[#5A626D] sm:text-left dark:text-[#9FA6B0]">
@@ -43,7 +43,7 @@ export function ProjectShowcase({
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#DCE1E8] bg-white/95 p-1.5 shadow-sm sm:flex sm:flex-wrap dark:border-[#2E3745] dark:bg-[#0D131E]">
+          <div className="grid shrink-0 grid-cols-2 gap-1.5 rounded-2xl border border-[#DCE1E8] bg-white/95 p-1.5 shadow-sm sm:flex sm:flex-nowrap sm:items-center dark:border-[#2E3745] dark:bg-[#0D131E]">
             {copy.filters.map((tab) => {
               const active = filter === tab.id;
               return (
@@ -51,7 +51,7 @@ export function ProjectShowcase({
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`relative min-h-[38px] rounded-xl px-3.5 py-2 text-center text-xs font-semibold transition-colors sm:min-h-0 ${
+                  className={`relative min-h-[38px] rounded-xl px-3.5 py-2 text-center text-xs font-semibold transition-colors sm:min-h-0 sm:whitespace-nowrap ${
                     active
                       ? 'text-white dark:text-[#101826]'
                       : 'text-[#5A626D] hover:text-[#101826] dark:text-[#9FA6B0] dark:hover:text-white'

@@ -198,7 +198,7 @@ export function ProjectModal({
           transition={{ duration: 0.2 }}
           onClick={onClose}
           onWheel={(e) => e.stopPropagation()}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0B1018]/65 p-4 backdrop-blur-md dark:bg-black/75"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0B1018]/65 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-md sm:p-4 dark:bg-black/75"
         >
           <motion.div
             data-lenis-prevent
@@ -209,21 +209,21 @@ export function ProjectModal({
             onClick={(e) => e.stopPropagation()}
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-[#DCE1E8] bg-white p-4 shadow-2xl sm:p-8 dark:border-[#2E3745] dark:bg-[#0D131E]"
+            className="relative flex max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#DCE1E8] bg-white shadow-2xl sm:block sm:max-h-[92vh] sm:overflow-y-auto sm:overscroll-contain sm:rounded-3xl sm:p-8 dark:border-[#2E3745] dark:bg-[#0D131E]"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[#DCE1E8] bg-white px-4 pb-3 pt-4 sm:gap-4 sm:border-0 sm:bg-transparent sm:p-0 dark:border-[#2E3745] dark:bg-[#0D131E] sm:dark:bg-transparent">
               <div className="min-w-0">
-                <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#354E6E] sm:text-[11px] dark:text-[#8FA9C7]">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#354E6E] sm:text-[11px] dark:text-[#8FA9C7]">
                   <span>{project.context[lang]}</span>
                   <span className="hidden sm:inline"> · </span>
                   <span className="mt-0.5 block text-[#5A626D] sm:mt-0 sm:inline sm:text-inherit dark:text-[#7B97B8] sm:dark:text-inherit">
                     {project.year}
                   </span>
                 </div>
-                <h3 className="mt-1 font-display text-2xl font-bold text-[#101826] sm:text-3xl dark:text-white">
+                <h3 className="mt-1 font-display text-xl font-bold text-[#101826] sm:text-3xl dark:text-white">
                   {project.title}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#5A626D] dark:text-[#B7BBC4]">
+                <p className="mt-0.5 text-[13px] font-medium leading-snug text-[#5A626D] sm:mt-1 sm:text-sm dark:text-[#B7BBC4]">
                   {project.subtitle[lang]}
                 </p>
               </div>
@@ -237,7 +237,8 @@ export function ProjectModal({
               </button>
             </div>
 
-            <div className="mt-5">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-5 pt-4 sm:mt-5 sm:overflow-visible sm:p-0">
+            <div>
               {project.videoSrc ? (
                 <div className="space-y-3">
                   {project.artwork === 'findme' && (
@@ -508,6 +509,7 @@ export function ProjectModal({
                 <span>{project.liveNote[lang]}</span>
               </div>
             )}
+            </div>
           </motion.div>
         </motion.div>
       )}

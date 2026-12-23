@@ -184,7 +184,7 @@ export function BentoOverview({ lang }: { lang: Lang }) {
             transition={{ duration: 0.18 }}
             onClick={() => setLetterOpen(false)}
             onWheel={(e) => e.stopPropagation()}
-            className="fixed inset-0 z-[85] flex flex-col items-center justify-center bg-[#0B1018]/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[85] flex flex-col items-center justify-center bg-[#0B1018]/85 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-md sm:p-4"
           >
             <motion.div
               data-lenis-prevent
@@ -193,7 +193,7 @@ export function BentoOverview({ lang }: { lang: Lang }) {
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.22 }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#DCE1E8] bg-white shadow-2xl dark:border-[#2E3745] dark:bg-[#0D131E]"
+              className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#DCE1E8] bg-white shadow-2xl sm:max-h-[92vh] dark:border-[#2E3745] dark:bg-[#0D131E]"
             >
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#DCE1E8] bg-[#F7F8FA] px-4 py-3 dark:border-[#2E3745] dark:bg-[#121926]">
                 <div>
