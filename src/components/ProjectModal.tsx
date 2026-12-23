@@ -4,6 +4,78 @@ import { Lang, ProjectItem, UI_COPY } from '../data/portfolio';
 import { GitOpsPipelineSvg, ProjectVisual } from './VisualArtwork';
 import { InteractiveStrategyGraph } from './InteractiveStrategyGraph';
 
+function LazyThumbImage({
+  src,
+  alt,
+  stripRef,
+  stripVisible,
+  forceLoad,
+}: {
+  src: string;
+  alt: string;
+  stripRef: React.RefObject<HTMLDivElement | null>;
+  stripVisible: boolean;
+  forceLoad: boolean;
+}) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [inStrip, setInStrip] = useState(forceLoad);
+  const [loaded, setLoaded] = useState(false);
+
+  const shouldLoad = forceLoad || (stripVisible && inStrip);
+
+  useEffect(() => {
+    if (!shouldLoad) return;
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [shouldLoad, src]);
+
+  useEffect(() => {
+    if (forceLoad || inStrip || !stripVisible) return;
+    const el = hostRef.current;
+    const root = stripRef.current;
+    if (!el || !root) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInStrip(true);
+          observer.disconnect();
+        }
+      },
+      { root, rootMargin: '0px 48px 0px 0px', threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [forceLoad, inStrip, stripVisible, stripRef]);
+
+  return (
+    <div ref={hostRef} className="relative h-14 w-full overflow-hidden bg-[#EAEEF3] dark:bg-[#0B1018]">
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 skeleton-shimmer"
+        />
+      )}
+      {shouldLoad && (
+        <img
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)}
+          className={`relative z-[1] h-14 w-full object-cover object-top transition-opacity duration-200 ${
+            loaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      )}
+    </div>
+  );
+}
+
 export function ProjectModal({
   project,
   lang,
@@ -20,8 +92,11 @@ export function ProjectModal({
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+  const [stripVisible, setStripVisible] = useState(false);
+  const [slideLoaded, setSlideLoaded] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const thumbStripRef = useRef<HTMLDivElement>(null);
+  const mainImgRef = useRef<HTMLImageElement>(null);
   const lightboxViewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ active: boolean; moved: boolean; sx: number; sy: number; px: number; py: number }>({
     active: false,
@@ -58,12 +133,39 @@ export function ProjectModal({
     setMediaTab('video');
     setActiveChapter(0);
     setLightboxOpen(false);
+    setStripVisible(false);
     resetZoom();
   }, [project?.id, lang]);
 
   useEffect(() => {
     resetZoom();
   }, [slideIdx, lightboxOpen]);
+
+  useEffect(() => {
+    const img = mainImgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setSlideLoaded(true);
+    } else {
+      setSlideLoaded(false);
+    }
+  }, [project?.id, slideIdx, lang]);
+
+  // Only start loading thumbnail images once the thumbnail strip enters view inside the modal
+  useEffect(() => {
+    const strip = thumbStripRef.current;
+    if (!project || !strip) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setStripVisible(true);
+          observer.disconnect();
+        }
+      },
+      { root: null, rootMargin: '80px 0px', threshold: 0.01 }
+    );
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [project?.id, lang, gallery?.length]);
 
   // Keep active thumbnail visible inside scrollable slider strip
   useEffect(() => {
@@ -371,13 +473,23 @@ export function ProjectModal({
                     </div>
                   ) : (
                     <div className="relative overflow-hidden rounded-2xl border border-[#DCE1E8] bg-[#F1F3F6] dark:border-[#2E3745] dark:bg-[#0B1018]">
-                      <div className="flex w-full items-center justify-center bg-[#F1F3F6] dark:bg-[#090E17]">
+                      <div className="relative flex min-h-[200px] w-full items-center justify-center bg-[#F1F3F6] sm:min-h-[260px] dark:bg-[#090E17]">
+                        {!slideLoaded && (
+                          <div aria-hidden="true" className="absolute inset-0 skeleton-shimmer" />
+                        )}
                         <img
+                          key={currentSlide.src}
+                          ref={mainImgRef}
                           src={currentSlide.src}
                           alt={currentSlide.caption[lang]}
+                          decoding="async"
+                          onLoad={() => setSlideLoaded(true)}
+                          onError={() => setSlideLoaded(true)}
                           onClick={() => setLightboxOpen(true)}
                           title={lang === 'en' ? 'Click to zoom' : 'Cliquer pour zoomer'}
-                          className="max-h-[58vh] w-full cursor-zoom-in object-contain transition-opacity hover:opacity-95"
+                          className={`relative z-[1] max-h-[58vh] w-full cursor-zoom-in object-contain transition-opacity duration-200 hover:opacity-95 ${
+                            slideLoaded ? 'opacity-100' : 'opacity-0'
+                          }`}
                         />
                       </div>
                       {gallery.length > 1 && (
@@ -435,7 +547,7 @@ export function ProjectModal({
                   >
                     {gallery.map((g, i) => (
                       <button
-                        key={`${g.src}-${i}`}
+                        key={`${project.id}-${lang}-${g.src}-${i}`}
                         data-thumb={i}
                         type="button"
                         onClick={() => setSlideIdx(i)}
@@ -453,7 +565,13 @@ export function ProjectModal({
                             </span>
                           </div>
                         ) : (
-                          <img src={g.src} alt={g.caption[lang]} className="h-14 w-full object-cover object-top" />
+                          <LazyThumbImage
+                            src={g.src}
+                            alt={g.caption[lang]}
+                            stripRef={thumbStripRef}
+                            stripVisible={stripVisible}
+                            forceLoad={i === slideIdx}
+                          />
                         )}
                         {g.interactive === 'strategy-graph' && (
                           <span className="absolute bottom-1 right-1 rounded bg-[#101826]/85 px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase text-cyan-300">
