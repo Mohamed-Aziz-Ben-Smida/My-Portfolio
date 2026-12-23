@@ -24,7 +24,7 @@ export function OfflineSyncBanner({ lang }: { lang: Lang }) {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-4 z-[90] flex justify-center px-4"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[90] flex justify-center px-3 sm:px-4 md:bottom-4"
     >
       <AnimatePresence mode="wait">
         {showUpdate && (
@@ -34,21 +34,21 @@ export function OfflineSyncBanner({ lang }: { lang: Lang }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.22 }}
-            className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-[#354E6E]/45 bg-[#101826] px-4 py-2.5 text-xs text-white shadow-2xl shadow-[#101826]/35 md:bg-[#101826]/95 md:backdrop-blur-xl dark:border-[#7B97B8]/50 dark:bg-[#F2F4F7] md:dark:bg-[#F2F4F7]/95 dark:text-[#101826]"
+            className="pointer-events-auto flex max-w-full items-center gap-2 rounded-2xl border border-[#354E6E]/45 bg-[#101826] px-3.5 py-2.5 text-xs text-white shadow-2xl shadow-[#101826]/35 sm:gap-3 sm:px-4 md:bg-[#101826]/95 md:backdrop-blur-xl dark:border-[#7B97B8]/50 dark:bg-[#F2F4F7] md:dark:bg-[#F2F4F7]/95 dark:text-[#101826]"
           >
             <i
-              className={`fa-solid fa-arrows-rotate text-[11px] text-[#93B8E8] dark:text-[#354E6E] ${
+              className={`fa-solid fa-arrows-rotate shrink-0 text-[11px] text-[#93B8E8] dark:text-[#354E6E] ${
                 state.applyingUpdate ? 'animate-spin' : ''
               }`}
             />
-            <span className="font-medium">
+            <span className="truncate font-medium">
               {lang === 'en' ? 'New version available' : 'Nouvelle version disponible'}
             </span>
             <button
               type="button"
               disabled={state.applyingUpdate}
               onClick={() => applyPendingUpdate(() => setState((s) => ({ ...s, applyingUpdate: true })))}
-              className="rounded-xl bg-white px-3 py-1 font-semibold text-[#101826] transition hover:bg-[#E6EBF1] disabled:cursor-wait disabled:opacity-80 dark:bg-[#101826] dark:text-white dark:hover:bg-[#222A3C]"
+              className="shrink-0 whitespace-nowrap rounded-xl bg-white px-3 py-1 font-semibold text-[#101826] transition hover:bg-[#E6EBF1] disabled:cursor-wait disabled:opacity-80 dark:bg-[#101826] dark:text-white dark:hover:bg-[#222A3C]"
             >
               {state.applyingUpdate
                 ? lang === 'en'
@@ -63,7 +63,7 @@ export function OfflineSyncBanner({ lang }: { lang: Lang }) {
                 type="button"
                 aria-label={lang === 'en' ? 'Dismiss update notice' : 'Fermer'}
                 onClick={() => setState((s) => ({ ...s, updateReadyVersion: null }))}
-                className="flex h-6 w-6 items-center justify-center rounded-lg text-[#9FA6B0] transition hover:bg-white/10 hover:text-white dark:text-[#5A626D] dark:hover:bg-[#101826]/10 dark:hover:text-[#101826]"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[#9FA6B0] transition hover:bg-white/10 hover:text-white dark:text-[#5A626D] dark:hover:bg-[#101826]/10 dark:hover:text-[#101826]"
               >
                 <i className="fa-solid fa-xmark text-[10px]" />
               </button>
