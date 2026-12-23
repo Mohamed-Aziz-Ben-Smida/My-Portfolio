@@ -105,7 +105,7 @@ export const UI_COPY = {
   },
   bento: {
     eyebrow: { en: 'ENGINEERING SNAPSHOT', fr: 'APERÇU INGÉNIERIE' },
-    title: { en: 'Built across the full stack, from UI polish to Kubernetes GitOps', fr: 'Du front-end soigné jusqu’au GitOps sous Kubernetes' },
+    title: { en: 'Technical overview', fr: 'Aperçu technique' },
     pillarTitle: { en: 'Three Core Pillars', fr: 'Trois Piliers Techniques' },
     pillars: [
       {
@@ -169,7 +169,7 @@ export const UI_COPY = {
   },
   experience: {
     eyebrow: { en: 'CAREER TIMELINE', fr: 'PARCOURS PROFESSIONNEL' },
-    title: { en: 'From BI pipelines to full-stack & GitOps', fr: 'De la BI au Full-Stack et GitOps' },
+    title: { en: 'Professional experience', fr: 'Parcours professionnel' },
     subtitle: {
       en: 'Reverse-chronological record aligned with signed internship certificates and the PFE recommendation letter.',
       fr: 'Historique antéchronologique aligné avec l’attestation de stage signée et la lettre de recommandation.',
@@ -177,7 +177,7 @@ export const UI_COPY = {
   },
   credentials: {
     eyebrow: { en: 'EDUCATION, CREDENTIALS & LEADERSHIP', fr: 'FORMATION, CERTIFICATIONS & VIE ASSOCIATIVE' },
-    title: { en: 'Verified learning and community impact', fr: 'Parcours vérifié et engagement associatif' },
+    title: { en: 'Education and certifications', fr: 'Formation et certifications' },
     educationTitle: { en: 'Education', fr: 'Formation' },
     certsTitle: { en: 'Certifications & Badges', fr: 'Certifications & Badges' },
     leadershipTitle: { en: 'Leadership & Associations', fr: 'Vie Associative' },
