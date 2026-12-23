@@ -150,7 +150,7 @@ export const UI_COPY = {
   },
   work: {
     eyebrow: { en: 'SELECTED CASE STUDIES', fr: 'ÉTUDES DE CAS SÉLECTIONNÉES' },
-    title: { en: 'Real systems, shipped end to end.', fr: 'Des systèmes réels, livrés de bout en bout.' },
+    title: { en: 'Professional projects, delivered end to end.', fr: 'Projets professionnels, livrés de bout en bout.' },
     subtitle: {
       en: 'Filter by discipline and open any card to inspect the architecture, verified stack, and engineering decisions.',
       fr: 'Filtrez par domaine et ouvrez chaque carte pour explorer l’architecture, la stack vérifiée et les choix techniques.',
