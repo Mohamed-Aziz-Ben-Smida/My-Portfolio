@@ -21,7 +21,7 @@ export function CredentialsBento({ lang }: { lang: Lang }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.5 }}
-          className="mb-10"
+          className="mb-10 text-center sm:text-left"
         >
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#354E6E] dark:text-[#8FA9C7]">
             {copy.eyebrow[lang]}

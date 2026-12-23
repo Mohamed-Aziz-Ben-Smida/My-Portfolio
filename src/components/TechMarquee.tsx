@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Lang, TECH_STACK, TechItem } from '../data/portfolio';
 import { Skeleton } from './Skeleton';
@@ -123,8 +123,13 @@ export function TechMarquee({ lang }: { lang: Lang }) {
   const [filter, setFilter] = useState<TechFilter>('all');
   const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
   const [query, setQuery] = useState('');
+  const [mobileVisibleCount, setMobileVisibleCount] = useState(8);
 
   const trimmedQuery = query.trim().toLowerCase();
+
+  useEffect(() => {
+    setMobileVisibleCount(8);
+  }, [filter, trimmedQuery]);
 
   const filters: { id: TechFilter; label: string; count: number }[] = [
     { id: 'all', label: lang === 'en' ? 'All Technologies' : 'Toutes', count: TECH_STACK.length },
@@ -163,7 +168,7 @@ export function TechMarquee({ lang }: { lang: Lang }) {
           transition={{ duration: 0.5 }}
           className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
-          <div className="max-w-2xl">
+          <div className="max-w-2xl text-center lg:text-left">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#354E6E] dark:text-[#8FA9C7]">
               {lang === 'en' ? 'TECHNOLOGIES & TOOLKIT' : 'TECHNOLOGIES & OUTILS'}
             </span>
@@ -179,7 +184,7 @@ export function TechMarquee({ lang }: { lang: Lang }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="hidden flex-wrap items-center gap-2 lg:flex">
             <button
               type="button"
               onClick={() => setViewMode(viewMode === 'marquee' ? 'grid' : 'marquee')}
@@ -235,32 +240,60 @@ export function TechMarquee({ lang }: { lang: Lang }) {
             />
           </div>
 
-          <div className="relative w-full md:w-80">
-            <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[#7B8288]" />
-            <input
-              id="tech-search"
-              name="tech-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                lang === 'en'
-                  ? 'Search Docker, Python, SQL...'
-                  : 'Rechercher Docker, Python, SQL...'
+          <div className="flex w-full items-center gap-2 md:w-auto">
+            <div className="relative min-w-0 flex-1 md:w-80 md:flex-none">
+              <i className="fa-solid fa-magnifying-glass pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[#7B8288]" />
+              <input
+                id="tech-search"
+                name="tech-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={
+                  lang === 'en'
+                    ? 'Search Docker, Python, SQL...'
+                    : 'Rechercher Docker, Python, SQL...'
+                }
+                aria-label={lang === 'en' ? 'Search technologies' : 'Rechercher des technologies'}
+                className="w-full rounded-full border border-[#CBD3DC] bg-white py-2 pl-9 pr-9 text-xs font-medium text-[#101826] shadow-sm outline-none transition placeholder:text-[#7B8288] focus:border-[#354E6E] focus:ring-2 focus:ring-[#354E6E]/15 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden dark:border-[#2E3745] dark:bg-[#121926] dark:text-[#F2F4F7] dark:placeholder:text-[#7B8288] dark:focus:border-[#7B97B8] dark:focus:ring-[#7B97B8]/20"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label={lang === 'en' ? 'Clear search' : 'Effacer la recherche'}
+                  className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-[#EAEEF3] text-[#222A3C] transition hover:bg-[#DCE1E8] dark:bg-[#222A3C] dark:text-[#E2E7EE] dark:hover:bg-[#354E6E]"
+                >
+                  <i className="fa-solid fa-xmark text-[10px]" />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setViewMode(viewMode === 'marquee' ? 'grid' : 'marquee')}
+              disabled={trimmedQuery.length > 0 || filter !== 'all'}
+              aria-label={
+                showGrid
+                  ? lang === 'en'
+                    ? 'Switch to marquee view'
+                    : 'Passer en vue défilante'
+                  : lang === 'en'
+                    ? 'Show all as grid'
+                    : 'Afficher en grille'
               }
-              aria-label={lang === 'en' ? 'Search technologies' : 'Rechercher des technologies'}
-              className="w-full rounded-full border border-[#CBD3DC] bg-white py-2 pl-9 pr-9 text-xs font-medium text-[#101826] shadow-sm outline-none transition placeholder:text-[#7B8288] focus:border-[#354E6E] focus:ring-2 focus:ring-[#354E6E]/15 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden dark:border-[#2E3745] dark:bg-[#121926] dark:text-[#F2F4F7] dark:placeholder:text-[#7B8288] dark:focus:border-[#7B97B8] dark:focus:ring-[#7B97B8]/20"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label={lang === 'en' ? 'Clear search' : 'Effacer la recherche'}
-                className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-[#EAEEF3] text-[#222A3C] transition hover:bg-[#DCE1E8] dark:bg-[#222A3C] dark:text-[#E2E7EE] dark:hover:bg-[#354E6E]"
-              >
-                <i className="fa-solid fa-xmark text-[10px]" />
-              </button>
-            )}
+              className="inline-flex h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#B7BBC4] bg-white px-3 text-xs font-semibold text-[#101826] shadow-sm transition hover:border-[#101826] disabled:cursor-not-allowed disabled:opacity-55 lg:hidden dark:border-[#2E3745] dark:bg-[#161F2E] dark:text-[#F2F4F7] dark:hover:border-[#7B97B8]"
+            >
+              <i className={`fa-solid ${showGrid ? 'fa-wave-square' : 'fa-table-cells-large'} text-[11px]`} />
+              <span>
+                {showGrid
+                  ? lang === 'en'
+                    ? 'Marquee'
+                    : 'Défilant'
+                  : lang === 'en'
+                    ? 'Grid'
+                    : 'Grille'}
+              </span>
+            </button>
           </div>
         </div>
 
@@ -294,11 +327,50 @@ export function TechMarquee({ lang }: { lang: Lang }) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {filtered.map((item) => (
-                <TechTile key={item.name} item={item} lang={lang} compact />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {filtered.map((item, idx) => (
+                  <div
+                    key={item.name}
+                    className={idx >= mobileVisibleCount ? 'hidden sm:block' : 'block'}
+                  >
+                    <TechTile item={item} lang={lang} compact />
+                  </div>
+                ))}
+              </div>
+              {filtered.length > 8 && (
+                <div className="mt-5 flex flex-col items-center gap-2 sm:hidden">
+                  <span className="font-mono text-[10.5px] font-medium text-[#5A626D] dark:text-[#8FA9C7]">
+                    {lang === 'en'
+                      ? `Showing ${Math.min(mobileVisibleCount, filtered.length)} of ${filtered.length}`
+                      : `Affichage de ${Math.min(mobileVisibleCount, filtered.length)} sur ${filtered.length}`}
+                  </span>
+                  {mobileVisibleCount < filtered.length ? (
+                    <button
+                      type="button"
+                      onClick={() => setMobileVisibleCount((c) => c + 5)}
+                      className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-[#B7BBC4] bg-white px-5 py-2 text-xs font-semibold text-[#101826] shadow-sm transition hover:border-[#101826] active:scale-[0.98] dark:border-[#354E6E] dark:bg-[#161F2E] dark:text-[#F2F4F7]"
+                    >
+                      <span>
+                        {lang === 'en'
+                          ? `See More (+${Math.min(5, filtered.length - mobileVisibleCount)})`
+                          : `Voir plus (+${Math.min(5, filtered.length - mobileVisibleCount)})`}
+                      </span>
+                      <i className="fa-solid fa-chevron-down text-[10px]" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setMobileVisibleCount(8)}
+                      className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-[#DCE1E8] bg-white px-5 py-2 text-xs font-semibold text-[#5A626D] shadow-sm transition hover:border-[#354E6E] hover:text-[#101826] dark:border-[#2E3745] dark:bg-[#121926] dark:text-[#9FA6B0]"
+                    >
+                      <span>{lang === 'en' ? 'Show Less' : 'Réduire'}</span>
+                      <i className="fa-solid fa-chevron-up text-[10px]" />
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
       ) : (

@@ -51,12 +51,12 @@ export function Hero({
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-5 sm:gap-6 lg:grid-cols-[1.08fr_1fr] lg:grid-rows-[auto_auto] lg:gap-x-6 lg:gap-y-0">
         {/* Block A: Name, status badges & rotating role (top on mobile & desktop left-top) */}
-        <div className="relative z-10 order-1 min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
+        <div className="relative z-10 order-1 min-w-0 text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-4 flex flex-wrap items-center gap-2.5 lg:mb-6"
+            className="mb-4 flex flex-wrap items-center justify-center gap-2.5 lg:mb-6 lg:justify-start"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[#354E6E]/25 bg-white/85 px-3.5 py-1 text-xs font-semibold text-[#101826] shadow-sm dark:border-[#7B97B8]/30 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE]">
               {PROFILE.availability[lang]}
@@ -90,7 +90,7 @@ export function Hero({
             </motion.div>
           </div>
 
-          <div className="mt-3 flex h-9 items-center overflow-hidden font-mono text-sm font-semibold text-[#354E6E] sm:mt-5 sm:text-base dark:text-[#8FA9C7]">
+          <div className="mt-3 flex h-9 items-center justify-center overflow-hidden font-mono text-sm font-semibold text-[#354E6E] sm:mt-5 sm:text-base lg:justify-start dark:text-[#8FA9C7]">
             <span className="mr-2.5 text-[#101826] dark:text-[#B7BBC4]">&gt;</span>
             <AnimatePresence mode="wait">
               <motion.span
@@ -108,12 +108,12 @@ export function Hero({
         </div>
 
         {/* Block C: Bio tagline, degree/location, languages & CTAs (below portrait on mobile, desktop left-bottom) */}
-        <div className="relative z-10 order-3 min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
+        <div className="relative z-10 order-3 min-w-0 text-center lg:col-start-1 lg:row-start-2 lg:self-start lg:text-left">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-xl text-[15px] leading-relaxed text-[#2E3745] sm:text-lg lg:mt-4 dark:text-[#C5CAD3]"
+            className="mx-auto max-w-xl text-[15px] leading-relaxed text-[#2E3745] sm:text-lg lg:mx-0 lg:mt-4 dark:text-[#C5CAD3]"
           >
             {PROFILE.tagline[lang]}
           </motion.p>
@@ -122,7 +122,7 @@ export function Hero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.24 }}
-            className="mt-3 flex flex-col gap-0.5 font-mono text-[11px] font-medium text-[#5A626D] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 dark:text-[#86898E]"
+            className="mt-3 flex flex-col items-center gap-0.5 font-mono text-[11px] font-medium text-[#5A626D] sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-4 sm:gap-y-1 lg:justify-start dark:text-[#86898E]"
           >
             <span>{UI_COPY.hero.gradLabel[lang]}</span>
             <span className="hidden text-[#B7BBC4] sm:inline dark:text-[#354E6E]">·</span>
@@ -133,9 +133,9 @@ export function Hero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.26 }}
-            className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2"
+            className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 lg:justify-start"
           >
-            <span className="w-full font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7B8288] sm:w-auto">
+            <span className="w-full text-center font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7B8288] lg:w-auto lg:text-left">
               {UI_COPY.bento.languagesLabel[lang]}:
             </span>
             {UI_COPY.bento.languages[lang].map((l) => (

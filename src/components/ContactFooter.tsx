@@ -29,7 +29,7 @@ export function ContactFooter({ lang }: { lang: Lang }) {
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#7B97B8]/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#86898E]/15 blur-3xl" />
 
-          <div className="relative max-w-2xl">
+          <div className="relative max-w-2xl text-center sm:text-left">
             <div>
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B7BBC4]">
                 {copy.eyebrow[lang]}

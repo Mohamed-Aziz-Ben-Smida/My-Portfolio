@@ -14,7 +14,7 @@ export function ExperienceTimeline({ lang }: { lang: Lang }) {
   return (
     <section id="experience" className="px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
       <div className="mx-auto grid max-w-6xl gap-8 sm:gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="text-center lg:sticky lg:top-28 lg:self-start lg:text-left">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#354E6E] dark:text-[#8FA9C7]">
             {copy.eyebrow[lang]}
           </span>
