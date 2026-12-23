@@ -14,11 +14,11 @@ export function ExperienceTimeline({ lang }: { lang: Lang }) {
   return (
     <section id="experience" className="px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
       <div className="mx-auto grid max-w-6xl gap-8 sm:gap-12 lg:grid-cols-[0.72fr_1.28fr]">
-        <div className="text-center lg:sticky lg:top-28 lg:self-start lg:text-left">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#354E6E] dark:text-[#8FA9C7]">
             {copy.eyebrow[lang]}
           </span>
-          <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl dark:text-white">
+          <h2 className="mt-2.5 text-center font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl lg:text-left dark:text-white">
             {copy.title[lang]}
           </h2>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#5A626D] dark:text-[#9FA6B0]">

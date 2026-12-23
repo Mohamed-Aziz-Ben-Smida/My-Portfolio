@@ -168,11 +168,11 @@ export function TechMarquee({ lang }: { lang: Lang }) {
           transition={{ duration: 0.5 }}
           className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
         >
-          <div className="max-w-2xl text-center lg:text-left">
+          <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#354E6E] dark:text-[#8FA9C7]">
               {lang === 'en' ? 'TECHNOLOGIES & TOOLKIT' : 'TECHNOLOGIES & OUTILS'}
             </span>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl dark:text-white">
+            <h2 className="mt-2.5 text-center font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl lg:text-left dark:text-white">
               {lang === 'en'
                 ? 'Core technologies I build and ship with.'
                 : 'Les technologies que je maîtrise en production.'}
@@ -351,11 +351,7 @@ export function TechMarquee({ lang }: { lang: Lang }) {
                       onClick={() => setMobileVisibleCount((c) => c + 5)}
                       className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-[#B7BBC4] bg-white px-5 py-2 text-xs font-semibold text-[#101826] shadow-sm transition hover:border-[#101826] active:scale-[0.98] dark:border-[#354E6E] dark:bg-[#161F2E] dark:text-[#F2F4F7]"
                     >
-                      <span>
-                        {lang === 'en'
-                          ? `See More (+${Math.min(5, filtered.length - mobileVisibleCount)})`
-                          : `Voir plus (+${Math.min(5, filtered.length - mobileVisibleCount)})`}
-                      </span>
+                      <span>{lang === 'en' ? 'See More' : 'Voir plus'}</span>
                       <i className="fa-solid fa-chevron-down text-[10px]" />
                     </button>
                   ) : (

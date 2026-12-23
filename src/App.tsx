@@ -1,18 +1,33 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
 import { Lang, ProjectItem } from './data/portfolio';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TechMarquee } from './components/TechMarquee';
-import { BentoOverview } from './components/BentoOverview';
-import { ProjectShowcase } from './components/ProjectShowcase';
-import { ProjectModal } from './components/ProjectModal';
-import { ExperienceTimeline } from './components/ExperienceTimeline';
-import { CredentialsBento } from './components/CredentialsBento';
-import { ContactFooter } from './components/ContactFooter';
 import { PageLoader } from './components/PageLoader';
-import { DeferredSection } from './components/Skeleton';
+import { DeferredSection, Skeleton } from './components/Skeleton';
+import { OfflineSyncBanner } from './components/OfflineSyncBanner';
+
+// Lazy-loaded section and modal chunks (cached offline by sw.js for zero-latency reloads)
+const BentoOverview = lazy(() =>
+  import('./components/BentoOverview').then((m) => ({ default: m.BentoOverview }))
+);
+const ProjectShowcase = lazy(() =>
+  import('./components/ProjectShowcase').then((m) => ({ default: m.ProjectShowcase }))
+);
+const ProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
+const ExperienceTimeline = lazy(() =>
+  import('./components/ExperienceTimeline').then((m) => ({ default: m.ExperienceTimeline }))
+);
+const CredentialsBento = lazy(() =>
+  import('./components/CredentialsBento').then((m) => ({ default: m.CredentialsBento }))
+);
+const ContactFooter = lazy(() =>
+  import('./components/ContactFooter').then((m) => ({ default: m.ContactFooter }))
+);
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('en');
@@ -162,28 +177,44 @@ export default function App() {
           <Hero lang={lang} theme={theme} onPortraitReady={handlePortraitReady} />
           <TechMarquee lang={lang} />
           <DeferredSection id="overview" variant="bento-overview" lang={lang}>
-            <BentoOverview lang={lang} />
+            <Suspense fallback={<Skeleton variant="bento-overview" />}>
+              <BentoOverview lang={lang} />
+            </Suspense>
           </DeferredSection>
           <DeferredSection id="work" variant="project-grid" lang={lang}>
-            <ProjectShowcase lang={lang} onSelect={setSelectedProject} />
+            <Suspense fallback={<Skeleton variant="project-grid" />}>
+              <ProjectShowcase lang={lang} onSelect={setSelectedProject} />
+            </Suspense>
           </DeferredSection>
           <DeferredSection id="experience" variant="experience-list" lang={lang}>
-            <ExperienceTimeline lang={lang} />
+            <Suspense fallback={<Skeleton variant="experience-list" />}>
+              <ExperienceTimeline lang={lang} />
+            </Suspense>
           </DeferredSection>
           <DeferredSection id="credentials" variant="credentials-grid" lang={lang}>
-            <CredentialsBento lang={lang} />
+            <Suspense fallback={<Skeleton variant="credentials-grid" />}>
+              <CredentialsBento lang={lang} />
+            </Suspense>
           </DeferredSection>
         </main>
 
         <DeferredSection id="contact" variant="contact-footer" lang={lang}>
-          <ContactFooter lang={lang} />
+          <Suspense fallback={<Skeleton variant="contact-footer" />}>
+            <ContactFooter lang={lang} />
+          </Suspense>
         </DeferredSection>
 
-        <ProjectModal
-          project={selectedProject}
-          lang={lang}
-          onClose={() => setSelectedProject(null)}
-        />
+        {selectedProject && (
+          <Suspense fallback={null}>
+            <ProjectModal
+              project={selectedProject}
+              lang={lang}
+              onClose={() => setSelectedProject(null)}
+            />
+          </Suspense>
+        )}
+
+        <OfflineSyncBanner lang={lang} />
       </div>
     </MotionConfig>
   );

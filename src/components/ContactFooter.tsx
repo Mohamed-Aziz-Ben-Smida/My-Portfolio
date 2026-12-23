@@ -29,12 +29,12 @@ export function ContactFooter({ lang }: { lang: Lang }) {
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#7B97B8]/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#86898E]/15 blur-3xl" />
 
-          <div className="relative max-w-2xl text-center sm:text-left">
+          <div className="relative max-w-2xl">
             <div>
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#B7BBC4]">
                 {copy.eyebrow[lang]}
               </span>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              <h2 className="mt-3 text-center font-display text-3xl font-bold tracking-tight text-white sm:text-left sm:text-5xl">
                 {copy.title[lang]}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#CBD2DC] sm:text-base">

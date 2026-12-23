@@ -31,15 +31,14 @@ export function ProjectShowcase({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.5 }}
-            className="text-center md:text-left"
           >
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#354E6E] dark:text-[#8FA9C7]">
               {copy.eyebrow[lang]}
             </span>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl dark:text-white">
+            <h2 className="mt-2.5 text-center font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl md:text-left dark:text-white">
               {copy.title[lang]}
             </h2>
-            <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[#5A626D] md:mx-0 dark:text-[#9FA6B0]">
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#5A626D] dark:text-[#9FA6B0]">
               {copy.subtitle[lang]}
             </p>
           </motion.div>

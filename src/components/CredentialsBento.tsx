@@ -21,12 +21,12 @@ export function CredentialsBento({ lang }: { lang: Lang }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.5 }}
-          className="mb-10 text-center sm:text-left"
+          className="mb-10"
         >
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#354E6E] dark:text-[#8FA9C7]">
             {copy.eyebrow[lang]}
           </span>
-          <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl dark:text-white">
+          <h2 className="mt-2.5 text-center font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-left sm:text-4xl dark:text-white">
             {copy.title[lang]}
           </h2>
         </motion.div>
