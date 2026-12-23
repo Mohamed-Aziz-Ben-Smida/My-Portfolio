@@ -32,11 +32,8 @@ export function PageLoader({ visible, lang }: { visible: boolean; lang: Lang }) 
             <div className="mt-5 font-display text-lg font-bold tracking-tight text-[#101826] dark:text-[#F2F4F7]">
               Mohamed Aziz Ben Smida
             </div>
-            <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-[#5A626D] dark:text-[#8FA9C7]">
-              {lang === 'en' ? 'Initializing 3D Portfolio' : 'Initialisation du portfolio'}
-            </div>
 
-            <div className="mt-6 h-[2.5px] w-48 overflow-hidden rounded-full bg-[#DCE1E8] dark:bg-[#222A3C]">
+            <div className="mt-5 h-[2.5px] w-48 overflow-hidden rounded-full bg-[#DCE1E8] dark:bg-[#222A3C]">
               <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: '100%' }}
