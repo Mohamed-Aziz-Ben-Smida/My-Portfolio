@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Lang, TECH_STACK, TechItem } from '../data/portfolio';
 import { Skeleton } from './Skeleton';
@@ -124,12 +124,26 @@ export function TechMarquee({ lang }: { lang: Lang }) {
   const [viewMode, setViewMode] = useState<'marquee' | 'grid'>('marquee');
   const [query, setQuery] = useState('');
   const [mobileVisibleCount, setMobileVisibleCount] = useState(8);
+  const [marqueeInView, setMarqueeInView] = useState(true);
+  const marqueeHostRef = useRef<HTMLDivElement>(null);
 
   const trimmedQuery = query.trim().toLowerCase();
 
   useEffect(() => {
     setMobileVisibleCount(8);
   }, [filter, trimmedQuery]);
+
+  // Pause CSS marquee off-screen so phones don't burn GPU cycles scrolling elsewhere
+  useEffect(() => {
+    const el = marqueeHostRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => setMarqueeInView(entries.some((e) => e.isIntersecting)),
+      { rootMargin: '120px 0px', threshold: 0 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const filters: { id: TechFilter; label: string; count: number }[] = [
     { id: 'all', label: lang === 'en' ? 'All Technologies' : 'Toutes', count: TECH_STACK.length },
@@ -370,7 +384,12 @@ export function TechMarquee({ lang }: { lang: Lang }) {
           )}
         </div>
       ) : (
-        <div className="marquee-wrapper mask-edges mt-9 space-y-4 overflow-hidden">
+        <div
+          ref={marqueeHostRef}
+          className={`marquee-wrapper mask-edges mt-9 space-y-4 overflow-hidden ${
+            marqueeInView ? '' : 'marquee-paused'
+          }`}
+        >
           <div className="flex w-max gap-4 animate-marquee-left">
             {[...row1, ...row1].map((item, i) => (
               <TechTile key={`r1-${item.name}-${i}`} item={item} lang={lang} />

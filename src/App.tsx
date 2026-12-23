@@ -86,7 +86,10 @@ export default function App() {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const isTouchMobile =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+    // Skip Lenis RAF loop on touch phones so native GPU compositor scrolling stays locked at 60fps
+    if (prefersReduced || isTouchMobile) return;
 
     const lenis = new Lenis({
       duration: 1.1,
@@ -122,13 +125,16 @@ export default function App() {
 
   useEffect(() => {
     const ids = ['technologies', 'overview', 'work', 'experience', 'credentials', 'contact'];
-    const onScroll = () => {
+    let ticking = false;
+
+    const updateActive = () => {
+      ticking = false;
       if (window.scrollY < 260) {
-        setActiveSection('');
+        setActiveSection((prev) => (prev === '' ? prev : ''));
         return;
       }
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
-        setActiveSection('contact');
+        setActiveSection((prev) => (prev === 'contact' ? prev : 'contact'));
         return;
       }
       const marker = window.scrollY + window.innerHeight * 0.35;
@@ -139,9 +145,16 @@ export default function App() {
           current = id;
         }
       }
-      setActiveSection(current);
+      setActiveSection((prev) => (prev === current ? prev : current));
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -160,9 +173,12 @@ export default function App() {
         {/* Ambient dot grid & studio-gray/navy diffused light */}
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <div className="bg-grid absolute inset-0 opacity-65 dark:opacity-40" />
-          <div className="aurora-blob absolute -left-32 top-10 h-[440px] w-[440px] rounded-full bg-[#B7BBC4]/40 blur-[130px] dark:bg-[#222A3C]/45" />
-          <div className="aurora-blob-alt absolute -right-24 top-[24%] h-[480px] w-[480px] rounded-full bg-[#7B8288]/25 blur-[130px] dark:bg-[#354E6E]/28" />
-          <div className="aurora-blob absolute bottom-0 left-1/3 h-[380px] w-[380px] rounded-full bg-[#CBD3DC]/40 blur-[130px] dark:bg-[#101826]/60" />
+          {/* Mobile: zero-cost static radial gradients instead of continuous GPU blur(130px) shaders */}
+          <div className="mobile-ambient-glow absolute inset-0 md:hidden" />
+          {/* Desktop: original animated aurora blur blobs preserved */}
+          <div className="aurora-blob absolute -left-32 top-10 hidden h-[440px] w-[440px] rounded-full bg-[#B7BBC4]/40 blur-[130px] md:block dark:bg-[#222A3C]/45" />
+          <div className="aurora-blob-alt absolute -right-24 top-[24%] hidden h-[480px] w-[480px] rounded-full bg-[#7B8288]/25 blur-[130px] md:block dark:bg-[#354E6E]/28" />
+          <div className="aurora-blob absolute bottom-0 left-1/3 hidden h-[380px] w-[380px] rounded-full bg-[#CBD3DC]/40 blur-[130px] md:block dark:bg-[#101826]/60" />
         </div>
 
         <Navbar

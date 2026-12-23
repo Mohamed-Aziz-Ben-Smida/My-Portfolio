@@ -211,7 +211,7 @@ export function Hero({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
                     transition={{ duration: 0.16 }}
-                    className="absolute left-0 top-full z-40 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#B7BBC4]/80 bg-white/98 p-1.5 shadow-2xl shadow-[#101826]/18 backdrop-blur-xl dark:border-[#2E3745] dark:bg-[#121926]/98"
+                    className="absolute left-0 top-full z-40 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#B7BBC4]/80 bg-white p-1.5 shadow-2xl shadow-[#101826]/18 md:bg-white/98 md:backdrop-blur-xl dark:border-[#2E3745] dark:bg-[#121926] md:dark:bg-[#121926]/98"
                   >
                     <a
                       role="menuitem"
@@ -298,10 +298,10 @@ export function Hero({
               transition={{ duration: 0.5, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
               role="dialog"
               aria-label={lang === 'en' ? 'Interview invitation' : 'Invitation entretien'}
-              className={`relative z-20 mx-auto -mt-5 w-full max-w-[388px] rounded-2xl border px-4 py-3.5 shadow-lg backdrop-blur-xl transition-colors duration-300 ${
+              className={`relative z-20 mx-auto -mt-5 w-full max-w-[388px] rounded-2xl border px-4 py-3.5 shadow-lg transition-colors duration-300 md:backdrop-blur-xl ${
                 chanceReply === 'yes'
-                  ? 'border-[#354E6E]/40 bg-white/92 shadow-[#354E6E]/15 dark:border-[#7B97B8]/50 dark:bg-[#132033]/92 dark:shadow-black/45'
-                  : 'border-[#B7BBC4]/75 bg-white/88 shadow-[#101826]/10 dark:border-[#2E3745] dark:bg-[#101826]/88 dark:shadow-black/40'
+                  ? 'border-[#354E6E]/40 bg-white shadow-[#354E6E]/15 md:bg-white/92 dark:border-[#7B97B8]/50 dark:bg-[#132033] md:dark:bg-[#132033]/92 dark:shadow-black/45'
+                  : 'border-[#B7BBC4]/75 bg-white shadow-[#101826]/10 md:bg-white/88 dark:border-[#2E3745] dark:bg-[#101826] md:dark:bg-[#101826]/88 dark:shadow-black/40'
               }`}
             >
               <AnimatePresence mode="wait">

@@ -45,7 +45,7 @@ export function Navbar({ lang, setLang, theme, setTheme, activeSection }: Navbar
         className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-20 bg-gradient-to-b from-[#F1F3F6] from-40% via-[#F1F3F6]/92 via-72% to-transparent md:hidden dark:from-[#0B1018] dark:via-[#0B1018]/92"
       />
       <nav
-        className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-[#B7BBC4]/70 bg-white/85 px-3 py-2 shadow-lg shadow-[#101826]/[0.07] backdrop-blur-xl transition-colors sm:px-4 sm:py-2.5 dark:border-[#2E3745]/80 dark:bg-[#0B1018]/82 dark:shadow-black/50"
+        className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-[#B7BBC4]/70 bg-white/95 px-3 py-2 shadow-lg shadow-[#101826]/[0.07] transition-colors sm:px-4 sm:py-2.5 md:bg-white/85 md:backdrop-blur-xl dark:border-[#2E3745]/80 dark:bg-[#0B1018]/95 md:dark:bg-[#0B1018]/82 dark:shadow-black/50"
         aria-label="Primary navigation"
       >
         <a
@@ -198,7 +198,7 @@ export function Navbar({ lang, setLang, theme, setTheme, activeSection }: Navbar
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 -z-10 bg-[#0B1018]/35 backdrop-blur-[2px] md:hidden"
+              className="fixed inset-0 -z-10 bg-[#0B1018]/45 md:hidden"
             />
             <motion.div
               key="mobile-drawer"
@@ -206,7 +206,7 @@ export function Navbar({ lang, setLang, theme, setTheme, activeSection }: Navbar
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="mx-auto mt-2 max-w-6xl rounded-2xl border border-[#B7BBC4]/80 bg-white/98 p-3 shadow-2xl shadow-[#101826]/20 backdrop-blur-xl md:hidden dark:border-[#2E3745] dark:bg-[#121926]/98"
+              className="mx-auto mt-2 max-w-6xl rounded-2xl border border-[#B7BBC4]/80 bg-white p-3 shadow-2xl shadow-[#101826]/20 md:hidden dark:border-[#2E3745] dark:bg-[#121926]"
             >
               <div className="flex flex-col gap-0.5">
                 {links.map((item) => (

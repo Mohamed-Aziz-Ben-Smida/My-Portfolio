@@ -130,12 +130,16 @@ html.dark .bento-card:hover {
 
 .animate-marquee-left {
   animation: marquee-left 38s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee-right {
   animation: marquee-right 42s linear infinite;
+  will-change: transform;
 }
 
+.marquee-paused .animate-marquee-left,
+.marquee-paused .animate-marquee-right,
 .marquee-wrapper:hover .animate-marquee-left,
 .marquee-wrapper:hover .animate-marquee-right {
   animation-play-state: paused;
@@ -178,37 +182,39 @@ html.dark .text-gradient-brand {
   color: transparent;
 }
 
-/* Single-tone structural skeleton shimmer (frontend-perf-skeleton-cache) */
+/* Single-tone GPU-composited structural skeleton shimmer (opacity only, zero repaint) */
 @keyframes portfolio-shimmer {
   0%, 100% {
-    background-color: #e2e7ee;
-    opacity: 0.72;
+    opacity: 0.55;
   }
   50% {
-    background-color: #cfd7e2;
-    opacity: 1;
-  }
-}
-
-@keyframes portfolio-shimmer-dark {
-  0%, 100% {
-    background-color: #182233;
-    opacity: 0.72;
-  }
-  50% {
-    background-color: #243248;
-    opacity: 1;
+    opacity: 0.95;
   }
 }
 
 .skeleton-shimmer {
-  background-color: #e2e7ee;
+  background-color: #dde3eb;
   animation: portfolio-shimmer 1.4s ease-in-out infinite;
 }
 
 html.dark .skeleton-shimmer {
-  background-color: #182233;
-  animation: portfolio-shimmer-dark 1.4s ease-in-out infinite;
+  background-color: #1c283b;
+  animation: portfolio-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Zero-shader radial ambient light for mobile GPUs */
+.mobile-ambient-glow {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(183, 187, 196, 0.34) 0%, transparent 48%),
+    radial-gradient(circle at 92% 32%, rgba(123, 130, 136, 0.2) 0%, transparent 44%),
+    radial-gradient(circle at 46% 92%, rgba(203, 211, 220, 0.32) 0%, transparent 48%);
+}
+
+html.dark .mobile-ambient-glow {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(34, 42, 60, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 92% 32%, rgba(53, 78, 110, 0.28) 0%, transparent 44%),
+    radial-gradient(circle at 46% 92%, rgba(16, 24, 38, 0.55) 0%, transparent 48%);
 }
 
 /* Portrait stage now uses a true transparent cutout PNG */
@@ -271,8 +277,19 @@ html.dark .thumb-strip-scroll::-webkit-scrollbar-thumb:hover {
   background: #7b97b8;
 }
 
-/* Mobile-only ergonomics (desktop >= 768px untouched) */
+/* Mobile-only ergonomics & GPU scroll performance (desktop >= 768px untouched) */
 @media (max-width: 767px) {
+  .bento-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(155deg, #ffffff, #f3f5f8);
+    box-shadow: 0 6px 18px -14px rgba(16, 24, 38, 0.16), 0 1px 2px rgba(16, 24, 38, 0.04);
+  }
+
+  html.dark .bento-card {
+    background: linear-gradient(155deg, rgba(22, 31, 46, 0.96), rgba(11, 16, 24, 0.98));
+  }
+
   section[id],
   footer[id],
   #technologies,

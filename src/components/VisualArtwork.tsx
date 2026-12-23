@@ -95,17 +95,17 @@ function ProjectPreviewImage({ project, lang }: { project: ProjectItem; lang: La
       {project.videoSrc ? (
         <>
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/45 bg-[#101826]/80 text-white shadow-xl backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-[#101826]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/45 bg-[#101826]/88 text-white shadow-xl transition duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-[#101826] md:bg-[#101826]/80 md:backdrop-blur-md">
               <i className="fa-solid fa-play ml-0.5 text-sm" />
             </span>
           </span>
-          <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#101826]/82 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+          <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#101826]/88 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white md:bg-[#101826]/82 md:backdrop-blur-md">
             <i className="fa-solid fa-video text-[9px] text-[#B7BBC4]" />
             {lang === 'en' ? `Demo Video · ${project.videoDuration}` : `Démo Vidéo · ${project.videoDuration}`}
           </span>
         </>
       ) : (
-        <span className="absolute bottom-2.5 left-3 rounded-full border border-white/25 bg-[#101826]/80 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-md">
+        <span className="absolute bottom-2.5 left-3 rounded-full border border-white/25 bg-[#101826]/88 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white md:bg-[#101826]/80 md:backdrop-blur-md">
           {lang === 'en' ? 'Real Capture' : 'Capture réelle'}
         </span>
       )}

@@ -26,8 +26,16 @@ export function ContactFooter({ lang }: { lang: Lang }) {
           transition={{ duration: 0.5 }}
           className="relative overflow-hidden rounded-[2rem] border border-[#222A3C]/20 bg-gradient-to-br from-[#101826] via-[#1B2537] to-[#2E3745] p-8 text-white shadow-2xl shadow-[#101826]/20 sm:p-12 dark:border-[#354E6E]/45 dark:from-[#0E1624] dark:via-[#161F2E] dark:to-[#101826]"
         >
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#7B97B8]/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#86898E]/15 blur-3xl" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 md:hidden"
+            style={{
+              background:
+                'radial-gradient(circle at 92% 8%, rgba(123, 151, 184, 0.24) 0%, transparent 45%), radial-gradient(circle at 8% 92%, rgba(134, 137, 142, 0.18) 0%, transparent 45%)',
+            }}
+          />
+          <div className="pointer-events-none absolute -right-24 -top-24 hidden h-72 w-72 rounded-full bg-[#7B97B8]/20 blur-3xl md:block" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 hidden h-72 w-72 rounded-full bg-[#86898E]/15 blur-3xl md:block" />
 
           <div className="relative max-w-2xl">
             <div>
