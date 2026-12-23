@@ -122,7 +122,7 @@ export function Hero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.24 }}
-            className="mt-3 flex flex-col gap-0.5 font-mono text-[11px] font-medium text-[#5A626D] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 dark:text-[#86898E]"
+            className="mt-4 flex flex-col items-center gap-1 text-center font-mono text-[13px] font-medium text-[#5A626D] sm:mt-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 sm:text-left sm:text-[11px] dark:text-[#86898E]"
           >
             <span>{UI_COPY.hero.gradLabel[lang]}</span>
             <span className="hidden text-[#B7BBC4] sm:inline dark:text-[#354E6E]">·</span>
@@ -133,15 +133,15 @@ export function Hero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.26 }}
-            className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2"
+            className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-3.5 sm:justify-start"
           >
-            <span className="w-full font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7B8288] sm:w-auto">
+            <span className="w-full text-center font-mono text-[11.5px] font-semibold uppercase tracking-wider text-[#7B8288] sm:w-auto sm:text-left sm:text-[10px]">
               {UI_COPY.bento.languagesLabel[lang]}:
             </span>
             {UI_COPY.bento.languages[lang].map((l) => (
               <span
                 key={l}
-                className="rounded-full border border-[#B7BBC4]/70 bg-white/80 px-2.5 py-0.5 text-[10.5px] font-medium text-[#222A3C] shadow-xs sm:text-[11px] dark:border-[#2E3745] dark:bg-[#161F2E]/85 dark:text-[#C5CAD3]"
+                className="rounded-full border border-[#B7BBC4]/70 bg-white/80 px-3 py-1 text-xs font-medium text-[#222A3C] shadow-xs sm:px-2.5 sm:py-0.5 sm:text-[11px] dark:border-[#2E3745] dark:bg-[#161F2E]/85 dark:text-[#C5CAD3]"
               >
                 {l}
               </span>
