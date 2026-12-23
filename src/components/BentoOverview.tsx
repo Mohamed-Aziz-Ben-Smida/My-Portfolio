@@ -32,7 +32,7 @@ export function BentoOverview({ lang }: { lang: Lang }) {
   }, [letterOpen]);
 
   return (
-    <section id="overview" className="px-4 pb-8 pt-16 sm:px-6 lg:pb-10 lg:pt-20">
+    <section id="overview" className="px-4 pb-6 pt-12 sm:px-6 sm:pb-8 sm:pt-16 lg:pb-10 lg:pt-20">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0.01, y: 16 }}
@@ -104,33 +104,66 @@ export function BentoOverview({ lang }: { lang: Lang }) {
               </blockquote>
 
               <div className="mt-6 border-t border-[#DCE1E8] pt-5 dark:border-[#2E3745]">
-                <div className="flex items-center justify-between gap-3">
+                {/* Mobile layout: group Name + Title cleanly, then stack both buttons side-by-side */}
+                <div className="sm:hidden">
                   <div className="font-display text-sm font-semibold text-[#101826] dark:text-white">
                     {copy.endorsementAuthor}
                   </div>
-                  <a
-                    href={copy.endorsementLinkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Verify endorsement with Nada Aziz on LinkedIn"
-                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#0A66C2]/30 bg-[#0A66C2]/8 px-2.5 py-1.5 text-[11px] font-semibold text-[#0A66C2] transition hover:border-[#0A66C2]/60 hover:bg-[#0A66C2] hover:text-white dark:border-[#7B97B8]/40 dark:bg-[#162235] dark:text-[#93B8E8] dark:hover:bg-[#0A66C2] dark:hover:text-white"
-                  >
-                    <i className="fa-brands fa-linkedin text-xs" />
-                    <span>{lang === 'en' ? 'Contact on LinkedIn' : 'Contacter sur LinkedIn'}</span>
-                  </a>
-                </div>
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] leading-relaxed text-[#5A626D] dark:text-[#86898E]">
+                  <div className="mt-1 font-mono text-[11px] leading-relaxed text-[#5A626D] dark:text-[#86898E]">
                     {copy.endorsementRole[lang]}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setLetterOpen(true)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#DCE1E8] bg-[#F7F8FA] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#101826] transition hover:border-[#354E6E] hover:bg-[#E6EBF1] dark:border-[#2E3745] dark:bg-[#0D131E] dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
-                  >
-                    <i className="fa-regular fa-file-lines text-[10px] text-[#354E6E] dark:text-[#8FA9C7]" />
-                    <span>{lang === 'en' ? 'View Signed Letter' : 'Voir la lettre'}</span>
-                  </button>
+                  </div>
+                  <div className="mt-3.5 grid grid-cols-2 gap-2">
+                    <a
+                      href={copy.endorsementLinkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Verify endorsement with Nada Aziz on LinkedIn"
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#0A66C2]/30 bg-[#0A66C2]/8 px-2.5 py-1.5 text-[11px] font-semibold text-[#0A66C2] transition dark:border-[#7B97B8]/40 dark:bg-[#162235] dark:text-[#93B8E8]"
+                    >
+                      <i className="fa-brands fa-linkedin text-xs" />
+                      <span>LinkedIn</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setLetterOpen(true)}
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#DCE1E8] bg-[#F7F8FA] px-2.5 py-1.5 font-mono text-[10.5px] font-semibold text-[#101826] transition dark:border-[#2E3745] dark:bg-[#0D131E] dark:text-[#E2E7EE]"
+                    >
+                      <i className="fa-regular fa-file-lines text-[10px] text-[#354E6E] dark:text-[#8FA9C7]" />
+                      <span>{lang === 'en' ? 'Signed Letter' : 'Voir la lettre'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Desktop layout (>= 640px) kept untouched */}
+                <div className="hidden sm:block">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="font-display text-sm font-semibold text-[#101826] dark:text-white">
+                      {copy.endorsementAuthor}
+                    </div>
+                    <a
+                      href={copy.endorsementLinkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Verify endorsement with Nada Aziz on LinkedIn"
+                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#0A66C2]/30 bg-[#0A66C2]/8 px-2.5 py-1.5 text-[11px] font-semibold text-[#0A66C2] transition hover:border-[#0A66C2]/60 hover:bg-[#0A66C2] hover:text-white dark:border-[#7B97B8]/40 dark:bg-[#162235] dark:text-[#93B8E8] dark:hover:bg-[#0A66C2] dark:hover:text-white"
+                    >
+                      <i className="fa-brands fa-linkedin text-xs" />
+                      <span>{lang === 'en' ? 'Contact on LinkedIn' : 'Contacter sur LinkedIn'}</span>
+                    </a>
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] leading-relaxed text-[#5A626D] dark:text-[#86898E]">
+                      {copy.endorsementRole[lang]}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLetterOpen(true)}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#DCE1E8] bg-[#F7F8FA] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#101826] transition hover:border-[#354E6E] hover:bg-[#E6EBF1] dark:border-[#2E3745] dark:bg-[#0D131E] dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
+                    >
+                      <i className="fa-regular fa-file-lines text-[10px] text-[#354E6E] dark:text-[#8FA9C7]" />
+                      <span>{lang === 'en' ? 'View Signed Letter' : 'Voir la lettre'}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

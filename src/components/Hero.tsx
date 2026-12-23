@@ -47,7 +47,7 @@ export function Hero({
   return (
     <section
       id="top"
-      className="relative flex min-h-[88vh] items-center overflow-hidden px-4 pb-10 pt-24 sm:px-6 lg:min-h-[92vh] lg:pb-12 lg:pt-28"
+      className="relative flex min-h-[88vh] items-center overflow-hidden px-4 pb-10 pt-20 sm:px-6 sm:pt-24 lg:min-h-[92vh] lg:pb-12 lg:pt-28"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.08fr_1fr] lg:gap-6">
         <div className="relative z-10 min-w-0">
@@ -109,7 +109,7 @@ export function Hero({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 max-w-xl text-base leading-relaxed text-[#2E3745] sm:text-lg dark:text-[#C5CAD3]"
+            className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#2E3745] sm:text-lg dark:text-[#C5CAD3]"
           >
             {PROFILE.tagline[lang]}
           </motion.p>
@@ -118,10 +118,10 @@ export function Hero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.24 }}
-            className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] font-medium text-[#5A626D] dark:text-[#86898E]"
+            className="mt-3 flex flex-col gap-0.5 font-mono text-[11px] font-medium text-[#5A626D] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 dark:text-[#86898E]"
           >
             <span>{UI_COPY.hero.gradLabel[lang]}</span>
-            <span className="text-[#B7BBC4] dark:text-[#354E6E]">·</span>
+            <span className="hidden text-[#B7BBC4] sm:inline dark:text-[#354E6E]">·</span>
             <span>{PROFILE.location[lang]}</span>
           </motion.div>
 
@@ -129,15 +129,15 @@ export function Hero({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.26 }}
-            className="mt-3.5 flex flex-wrap items-center gap-2"
+            className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2"
           >
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7B8288]">
+            <span className="w-full font-mono text-[10px] font-semibold uppercase tracking-wider text-[#7B8288] sm:w-auto">
               {UI_COPY.bento.languagesLabel[lang]}:
             </span>
             {UI_COPY.bento.languages[lang].map((l) => (
               <span
                 key={l}
-                className="rounded-full border border-[#B7BBC4]/70 bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-[#222A3C] shadow-xs dark:border-[#2E3745] dark:bg-[#161F2E]/85 dark:text-[#C5CAD3]"
+                className="rounded-full border border-[#B7BBC4]/70 bg-white/80 px-2.5 py-0.5 text-[10.5px] font-medium text-[#222A3C] shadow-xs sm:text-[11px] dark:border-[#2E3745] dark:bg-[#161F2E]/85 dark:text-[#C5CAD3]"
               >
                 {l}
               </span>
@@ -148,11 +148,11 @@ export function Hero({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3.5"
           >
             <a
               href="#work"
-              className="group inline-flex items-center gap-2.5 rounded-2xl bg-[#101826] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#101826]/20 transition hover:bg-[#222A3C] active:scale-[0.98] dark:bg-[#F2F4F7] dark:text-[#101826] dark:shadow-black/30 dark:hover:bg-[#DCE2EA]"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#101826] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#101826]/20 transition hover:bg-[#222A3C] active:scale-[0.98] sm:w-auto dark:bg-[#F2F4F7] dark:text-[#101826] dark:shadow-black/30 dark:hover:bg-[#DCE2EA]"
             >
               <span>{UI_COPY.hero.exploreWork[lang]}</span>
               <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" />
@@ -160,24 +160,24 @@ export function Hero({
             <a
               href={lang === 'en' ? PROFILE.cvFiles.enAts : PROFILE.cvFiles.frAts}
               download={(lang === 'en' ? PROFILE.cvFiles.enAts : PROFILE.cvFiles.frAts).split('/').pop()}
-              className="inline-flex items-center gap-2 rounded-2xl border border-[#B7BBC4] bg-white px-5 py-3.5 text-sm font-semibold text-[#101826] shadow-sm transition hover:border-[#222A3C] hover:bg-[#F8F9FB] dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#F2F4F7] dark:hover:border-[#7B97B8]"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-[#B7BBC4] bg-white px-4 py-3.5 text-sm font-semibold text-[#101826] shadow-sm transition hover:border-[#222A3C] hover:bg-[#F8F9FB] sm:flex-none sm:px-5 dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#F2F4F7] dark:hover:border-[#7B97B8]"
             >
               <i className="fa-solid fa-file-pdf text-[#354E6E] dark:text-[#7B97B8]" />
-              <span>{lang === 'en' ? 'Download CV (PDF)' : 'Télécharger CV (PDF)'}</span>
+              <span className="whitespace-nowrap">{lang === 'en' ? 'Download CV (PDF)' : 'Télécharger CV (PDF)'}</span>
             </a>
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B7BBC4] bg-white text-[#222A3C] shadow-sm transition hover:border-[#354E6E] hover:text-[#101826] dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#B7BBC4] bg-white text-[#222A3C] shadow-sm transition hover:border-[#354E6E] hover:text-[#101826] dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
             >
               <i className="fa-brands fa-linkedin-in text-base" />
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
               aria-label="Email"
-              className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B7BBC4] bg-white text-[#222A3C] shadow-sm transition hover:border-[#354E6E] hover:text-[#101826] dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#B7BBC4] bg-white text-[#222A3C] shadow-sm transition hover:border-[#354E6E] hover:text-[#101826] dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#E2E7EE] dark:hover:border-[#7B97B8]"
             >
               <i className="fa-regular fa-envelope text-base" />
             </a>
@@ -188,7 +188,7 @@ export function Hero({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}
-            className="mt-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#7B8288] transition hover:text-[#101826] dark:hover:text-[#F2F4F7]"
+            className="mt-8 hidden items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#7B8288] transition hover:text-[#101826] sm:mt-10 sm:inline-flex dark:hover:text-[#F2F4F7]"
           >
             <i className="fa-solid fa-arrow-down-long animate-bounce text-[#222A3C] dark:text-[#7B97B8]" />
             {UI_COPY.hero.scrollHint[lang]}

@@ -23,7 +23,7 @@ export function ProjectShowcase({
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category.includes(filter));
 
   return (
-    <section id="work" className="px-4 pb-20 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
+    <section id="work" className="px-4 pb-12 pt-8 sm:px-6 sm:pb-20 lg:pb-24 lg:pt-10">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <motion.div
@@ -43,7 +43,7 @@ export function ProjectShowcase({
             </p>
           </motion.div>
 
-          <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#DCE1E8] bg-white/95 p-1.5 shadow-sm dark:border-[#2E3745] dark:bg-[#0D131E]">
+          <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#DCE1E8] bg-white/95 p-1.5 shadow-sm sm:flex sm:flex-wrap dark:border-[#2E3745] dark:bg-[#0D131E]">
             {copy.filters.map((tab) => {
               const active = filter === tab.id;
               return (
@@ -51,7 +51,7 @@ export function ProjectShowcase({
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  className={`relative min-h-[38px] rounded-xl px-3.5 py-2 text-center text-xs font-semibold transition-colors sm:min-h-0 ${
                     active
                       ? 'text-white dark:text-[#101826]'
                       : 'text-[#5A626D] hover:text-[#101826] dark:text-[#9FA6B0] dark:hover:text-white'
@@ -96,8 +96,8 @@ export function ProjectShowcase({
                 <ProjectVisual project={project} lang={lang} />
 
                 <div className="mt-4 flex flex-1 flex-col">
-                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-[#7B8288] dark:text-[#86898E]">
-                    <span className="truncate">{project.context[lang]}</span>
+                  <div className="flex items-start justify-between gap-2 font-mono text-[10px] text-[#7B8288] sm:items-center dark:text-[#86898E]">
+                    <span className="leading-snug sm:truncate">{project.context[lang]}</span>
                     <span className="shrink-0 rounded-md border border-[#DCE1E8] bg-[#F1F3F6] px-1.5 py-0.5 text-[#2E3745] dark:border-[#2E3745] dark:bg-[#161F2E] dark:text-[#B7BBC4]">
                       {project.year}
                     </span>

@@ -100,11 +100,11 @@ function TechLogo({ item }: { item: TechItem }) {
 function TechTile({ item, lang, compact = false }: { item: TechItem; lang: Lang; compact?: boolean }) {
   return (
     <div
-      className={`group flex shrink-0 items-center gap-3.5 rounded-2xl border border-[#DCE1E8] bg-white px-4 py-3 shadow-[0_6px_20px_-14px_rgba(16,24,38,0.22)] transition duration-300 hover:-translate-y-0.5 hover:border-[#354E6E]/45 hover:shadow-[0_14px_28px_-16px_rgba(16,24,38,0.28)] dark:border-[#2E3745] dark:bg-[#121926] dark:shadow-none dark:hover:border-[#7B97B8]/50 dark:hover:bg-[#172133] ${
-        compact ? 'w-full' : 'min-w-[186px]'
+      className={`group flex shrink-0 items-center gap-2.5 rounded-2xl border border-[#DCE1E8] bg-white px-3 py-2.5 shadow-[0_6px_20px_-14px_rgba(16,24,38,0.22)] transition duration-300 hover:-translate-y-0.5 hover:border-[#354E6E]/45 hover:shadow-[0_14px_28px_-16px_rgba(16,24,38,0.28)] sm:gap-3.5 sm:px-4 sm:py-3 dark:border-[#2E3745] dark:bg-[#121926] dark:shadow-none dark:hover:border-[#7B97B8]/50 dark:hover:bg-[#172133] ${
+        compact ? 'w-full' : 'min-w-[154px] sm:min-w-[186px]'
       }`}
     >
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E6EBF1] bg-[#F7F8FA] p-1.5 transition group-hover:border-[#B7BBC4]/70 dark:border-[#222A3C] dark:bg-[#0D131E] dark:group-hover:border-[#354E6E]">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E6EBF1] bg-[#F7F8FA] p-1.5 transition group-hover:border-[#B7BBC4]/70 sm:h-12 sm:w-12 dark:border-[#222A3C] dark:bg-[#0D131E] dark:group-hover:border-[#354E6E]">
         <TechLogo item={item} />
       </div>
       <div className="min-w-0">
@@ -153,7 +153,7 @@ export function TechMarquee({ lang }: { lang: Lang }) {
   return (
     <section
       id="technologies"
-      className="relative overflow-hidden border-y border-[#DCE1E8] bg-[#EAEEF3]/75 py-16 sm:py-20 dark:border-[#222A3C] dark:bg-[#0D131E]/85"
+      className="relative overflow-hidden border-y border-[#DCE1E8] bg-[#EAEEF3]/75 py-12 sm:py-20 dark:border-[#222A3C] dark:bg-[#0D131E]/85"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
@@ -199,34 +199,40 @@ export function TechMarquee({ lang }: { lang: Lang }) {
         </motion.div>
 
         {/* Filter pills + live search bar */}
-        <div className="mt-7 flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {filters.map((f) => {
-              const active = filter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setFilter(f.id)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-                    active
-                      ? 'border-[#101826] bg-[#101826] text-white shadow-sm dark:border-[#F2F4F7] dark:bg-[#F2F4F7] dark:text-[#101826]'
-                      : 'border-[#DCE1E8] bg-white text-[#2E3745] hover:border-[#354E6E]/45 hover:text-[#101826] dark:border-[#2E3745] dark:bg-[#121926] dark:text-[#B7BBC4] dark:hover:border-[#7B97B8]/50 dark:hover:text-white'
-                  }`}
-                >
-                  <span>{f.label}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+        <div className="mt-6 flex flex-col gap-3 sm:mt-7 md:flex-row md:items-center md:justify-between md:gap-3.5">
+          <div className="relative sm:contents">
+            <div className="no-scrollbar-mobile flex flex-nowrap gap-2 overflow-x-auto pb-1 pr-8 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:pr-0">
+              {filters.map((f) => {
+                const active = filter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setFilter(f.id)}
+                    className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition sm:py-1.5 ${
                       active
-                        ? 'bg-white/20 text-white dark:bg-[#101826]/15 dark:text-[#101826]'
-                        : 'bg-[#F1F3F6] text-[#5A626D] dark:bg-[#1C2432] dark:text-[#8FA9C7]'
+                        ? 'border-[#101826] bg-[#101826] text-white shadow-sm dark:border-[#F2F4F7] dark:bg-[#F2F4F7] dark:text-[#101826]'
+                        : 'border-[#DCE1E8] bg-white text-[#2E3745] hover:border-[#354E6E]/45 hover:text-[#101826] dark:border-[#2E3745] dark:bg-[#121926] dark:text-[#B7BBC4] dark:hover:border-[#7B97B8]/50 dark:hover:text-white'
                     }`}
                   >
-                    {f.count}
-                  </span>
-                </button>
-              );
-            })}
+                    <span>{f.label}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                        active
+                          ? 'bg-white/20 text-white dark:bg-[#101826]/15 dark:text-[#101826]'
+                          : 'bg-[#F1F3F6] text-[#5A626D] dark:bg-[#1C2432] dark:text-[#8FA9C7]'
+                      }`}
+                    >
+                      {f.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#EAEEF3] to-transparent sm:hidden dark:from-[#0D131E]"
+            />
           </div>
 
           <div className="relative w-full md:w-80">

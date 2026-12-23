@@ -209,12 +209,16 @@ export function ProjectModal({
             onClick={(e) => e.stopPropagation()}
             onWheel={(e) => e.stopPropagation()}
             onTouchMove={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-[#DCE1E8] bg-white p-6 shadow-2xl sm:p-8 dark:border-[#2E3745] dark:bg-[#0D131E]"
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-[#DCE1E8] bg-white p-4 shadow-2xl sm:p-8 dark:border-[#2E3745] dark:bg-[#0D131E]"
           >
             <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#354E6E] dark:text-[#8FA9C7]">
-                  {project.context[lang]} · {project.year}
+              <div className="min-w-0">
+                <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#354E6E] sm:text-[11px] dark:text-[#8FA9C7]">
+                  <span>{project.context[lang]}</span>
+                  <span className="hidden sm:inline"> · </span>
+                  <span className="mt-0.5 block text-[#5A626D] sm:mt-0 sm:inline sm:text-inherit dark:text-[#7B97B8] sm:dark:text-inherit">
+                    {project.year}
+                  </span>
                 </div>
                 <h3 className="mt-1 font-display text-2xl font-bold text-[#101826] sm:text-3xl dark:text-white">
                   {project.title}
@@ -381,28 +385,28 @@ export function ProjectModal({
                             type="button"
                             onClick={() => setSlideIdx((i) => (i - 1 + gallery.length) % gallery.length)}
                             aria-label="Previous slide"
-                            className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#101826]/75 text-white shadow-lg backdrop-blur-md transition hover:bg-[#101826]"
+                            className="absolute left-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#101826]/70 text-white shadow-lg backdrop-blur-md transition hover:bg-[#101826] sm:left-3 sm:h-9 sm:w-9 sm:bg-[#101826]/75"
                           >
-                            <i className="fa-solid fa-chevron-left text-xs" />
+                            <i className="fa-solid fa-chevron-left text-[10px] sm:text-xs" />
                           </button>
                           <button
                             type="button"
                             onClick={() => setSlideIdx((i) => (i + 1) % gallery.length)}
                             aria-label="Next slide"
-                            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#101826]/75 text-white shadow-lg backdrop-blur-md transition hover:bg-[#101826]"
+                            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#101826]/70 text-white shadow-lg backdrop-blur-md transition hover:bg-[#101826] sm:right-3 sm:h-9 sm:w-9 sm:bg-[#101826]/75"
                           >
-                            <i className="fa-solid fa-chevron-right text-xs" />
+                            <i className="fa-solid fa-chevron-right text-[10px] sm:text-xs" />
                           </button>
                         </>
                       )}
-                      <div className="flex items-center justify-between gap-3 border-t border-[#DCE1E8] bg-[#F7F8FA] px-3 py-2 text-xs text-[#222A3C] dark:border-[#2E3745] dark:bg-[#121926] dark:text-[#C5CAD3]">
-                        <span className="min-w-0 font-medium">{currentSlide.caption[lang]}</span>
-                        <div className="flex shrink-0 items-center gap-2.5">
+                      <div className="flex flex-col items-start gap-2 border-t border-[#DCE1E8] bg-[#F7F8FA] px-3 py-2.5 text-xs text-[#222A3C] sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-2 dark:border-[#2E3745] dark:bg-[#121926] dark:text-[#C5CAD3]">
+                        <span className="min-w-0 leading-snug font-medium">{currentSlide.caption[lang]}</span>
+                        <div className="flex w-full shrink-0 items-center justify-between gap-2.5 sm:w-auto sm:justify-end">
                           <button
                             type="button"
                             onClick={() => setLightboxOpen(true)}
                             aria-label={lang === 'en' ? 'Zoom image fullscreen' : 'Agrandir et zoomer l’image'}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE1E8] bg-white px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#101826] transition hover:border-[#354E6E] hover:bg-[#E6EBF1] dark:border-[#2E3745] dark:bg-[#161F2E] dark:text-[#E2E7EE] dark:hover:border-[#7B97B8] dark:hover:bg-[#222A3C]"
+                            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#DCE1E8] bg-white px-3 py-1 font-mono text-[10.5px] font-semibold text-[#101826] transition hover:border-[#354E6E] hover:bg-[#E6EBF1] sm:min-h-0 sm:px-2.5 dark:border-[#2E3745] dark:bg-[#161F2E] dark:text-[#E2E7EE] dark:hover:border-[#7B97B8] dark:hover:bg-[#222A3C]"
                           >
                             <i className="fa-solid fa-magnifying-glass-plus text-[10px]" />
                             <span>Zoom</span>
@@ -434,10 +438,10 @@ export function ProjectModal({
                         data-thumb={i}
                         type="button"
                         onClick={() => setSlideIdx(i)}
-                        className={`relative w-28 shrink-0 overflow-hidden rounded-xl border-2 transition ${
+                        className={`relative w-24 shrink-0 overflow-hidden rounded-xl border-2 transition sm:w-28 ${
                           i === slideIdx
                             ? 'border-[#101826] shadow-sm dark:border-[#7B97B8]'
-                            : 'border-transparent opacity-65 hover:opacity-100'
+                            : 'border-[#DCE1E8] opacity-70 hover:opacity-100 sm:border-transparent sm:opacity-65 dark:border-[#2E3745] sm:dark:border-transparent'
                         }`}
                       >
                         {g.interactive === 'gitops-pipeline' ? (

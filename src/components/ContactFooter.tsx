@@ -17,7 +17,7 @@ export function ContactFooter({ lang }: { lang: Lang }) {
   };
 
   return (
-    <footer id="contact" className="px-4 pb-12 pt-16 sm:px-6">
+    <footer id="contact" className="px-4 pb-10 pt-10 sm:px-6 sm:pb-12 sm:pt-16">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0.01, y: 18 }}
@@ -41,11 +41,11 @@ export function ContactFooter({ lang }: { lang: Lang }) {
                 {copy.subtitle[lang]}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#F2F4F7] px-5 py-3 text-sm font-semibold text-[#101826] transition hover:bg-white active:scale-[0.98]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl bg-[#F2F4F7] px-4 py-3 text-sm font-semibold text-[#101826] transition hover:bg-white active:scale-[0.98] sm:min-h-0 sm:px-5"
                 >
                   <i className={`fa-solid ${copied ? 'fa-check' : 'fa-copy'} text-xs`} />
                   <span>{copied ? copy.copied[lang] : copy.copyEmail[lang]}</span>
@@ -54,14 +54,14 @@ export function ContactFooter({ lang }: { lang: Lang }) {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-[#7B8288]/50 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:border-white/70 hover:bg-white/15"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#7B8288]/50 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/70 hover:bg-white/15 sm:min-h-0 sm:px-5"
                 >
                   <i className="fa-brands fa-linkedin-in text-[#B7BBC4]" />
                   <span>LinkedIn</span>
                 </a>
                 <a
                   href={PROFILE.phoneHref}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-[#7B8288]/50 bg-white/10 px-5 py-3 font-mono text-xs font-semibold text-[#F2F4F7] transition hover:border-white/70"
+                  className="col-span-2 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#7B8288]/50 bg-white/10 px-5 py-3 font-mono text-xs font-semibold text-[#F2F4F7] transition hover:border-white/70 sm:min-h-0"
                 >
                   <i className="fa-solid fa-phone text-[#B7BBC4]" />
                   <span>{PROFILE.phone}</span>

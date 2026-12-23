@@ -14,7 +14,7 @@ export function CredentialsBento({ lang }: { lang: Lang }) {
   const copy = UI_COPY.credentials;
 
   return (
-    <section id="credentials" className="px-4 py-20 sm:px-6 lg:py-24">
+    <section id="credentials" className="px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0.01, y: 16 }}
@@ -187,7 +187,7 @@ export function CredentialsBento({ lang }: { lang: Lang }) {
                     HP LIFE: Business Communications
                   </div>
                   <div className="mt-0.5 text-xs text-[#7B8288]">
-                    {copy.linkedinNote[lang]} · ID: 55d11ce6-5a86-4cba-88fb-f402b74c93ce
+                    {copy.linkedinNote[lang].replace(/\.$/, '')} · ID: 55d11ce6-5a86-4cba-88fb-f402b74c93ce
                   </div>
                 </div>
                 <span className="font-mono text-[11px] text-[#7B8288]">2026</span>

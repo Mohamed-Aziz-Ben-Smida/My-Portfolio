@@ -270,3 +270,31 @@ html.dark .thumb-strip-scroll::-webkit-scrollbar-thumb {
 html.dark .thumb-strip-scroll::-webkit-scrollbar-thumb:hover {
   background: #7b97b8;
 }
+
+/* Mobile-only ergonomics (desktop >= 768px untouched) */
+@media (max-width: 767px) {
+  section[id],
+  footer[id],
+  #technologies,
+  #overview,
+  #work,
+  #experience,
+  #credentials,
+  #contact {
+    scroll-margin-top: 84px;
+  }
+
+  .no-scrollbar-mobile {
+    scrollbar-width: none;
+  }
+  .no-scrollbar-mobile::-webkit-scrollbar {
+    display: none;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    .thumb-strip-scroll {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+  }
+}

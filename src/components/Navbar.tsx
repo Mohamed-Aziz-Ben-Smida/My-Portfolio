@@ -38,14 +38,19 @@ export function Navbar({ lang, setLang, theme, setTheme, activeSection }: Navbar
   const atsCv = lang === 'en' ? PROFILE.cvFiles.enAts : PROFILE.cvFiles.frAts;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+      {/* Subtle mobile top fade so scrolled text never peeks above the floating pill */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-20 bg-gradient-to-b from-[#F1F3F6] from-40% via-[#F1F3F6]/92 via-72% to-transparent md:hidden dark:from-[#0B1018] dark:via-[#0B1018]/92"
+      />
       <nav
-        className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-[#B7BBC4]/70 bg-white/85 px-4 py-2.5 shadow-lg shadow-[#101826]/[0.07] backdrop-blur-xl transition-colors dark:border-[#2E3745]/80 dark:bg-[#0B1018]/82 dark:shadow-black/50"
+        className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-[#B7BBC4]/70 bg-white/85 px-3 py-2 shadow-lg shadow-[#101826]/[0.07] backdrop-blur-xl transition-colors sm:px-4 sm:py-2.5 dark:border-[#2E3745]/80 dark:bg-[#0B1018]/82 dark:shadow-black/50"
         aria-label="Primary navigation"
       >
         <a
           href="#top"
-          className="flex shrink-0 items-center gap-2.5 font-display text-sm font-bold tracking-tight text-[#101826] dark:text-[#F2F4F7]"
+          className="flex shrink-0 items-center gap-2 font-display text-sm font-bold tracking-tight text-[#101826] sm:gap-2.5 dark:text-[#F2F4F7]"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#B7BBC4]/80 bg-[#7B8288] shadow-sm dark:border-[#7B97B8]/40 dark:bg-[#161F2E]">
             <img
@@ -54,6 +59,7 @@ export function Navbar({ lang, setLang, theme, setTheme, activeSection }: Navbar
               className="h-full w-full object-cover object-top"
             />
           </span>
+          <span className="whitespace-nowrap text-[13px] sm:hidden">Aziz Ben Smida</span>
           <span className="hidden whitespace-nowrap sm:inline">Mohamed Aziz Ben Smida</span>
         </a>
 
@@ -184,43 +190,67 @@ export function Navbar({ lang, setLang, theme, setTheme, activeSection }: Navbar
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="mx-auto mt-2 max-w-6xl rounded-2xl border border-[#B7BBC4]/70 bg-white/95 p-3 shadow-2xl backdrop-blur-xl md:hidden dark:border-[#2E3745] dark:bg-[#121926]/95"
-          >
-            <div className="flex flex-col gap-1">
-              {links.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-medium text-[#101826] hover:bg-[#F1F3F6] dark:text-[#E2E7EE] dark:hover:bg-[#222A3C]"
-                >
-                  {item.label}
-                </a>
-              ))}
-              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#E2E6EC] pt-2 dark:border-[#2E3745]">
-                <a
-                  href={photoCv}
-                  download={photoCv.split('/').pop()}
-                  className="flex items-center justify-center gap-1.5 rounded-xl bg-[#101826] px-3 py-2 text-xs font-semibold text-white dark:bg-[#F2F4F7] dark:text-[#101826]"
-                >
-                  <i className="fa-regular fa-file-pdf text-[11px]" />
-                  <span>{lang === 'en' ? 'With Photo' : 'Avec photo'}</span>
-                </a>
-                <a
-                  href={atsCv}
-                  download={atsCv.split('/').pop()}
-                  className="flex items-center justify-center gap-1.5 rounded-xl border border-[#B7BBC4] bg-[#F1F3F6] px-3 py-2 text-xs font-semibold text-[#101826] dark:border-[#354E6E] dark:bg-[#161F2E] dark:text-[#F2F4F7]"
-                >
-                  <i className="fa-regular fa-file-lines text-[11px] text-[#354E6E] dark:text-[#7B97B8]" />
-                  <span>{lang === 'en' ? 'No Photo' : 'Sans photo'}</span>
-                </a>
+          <>
+            <motion.div
+              key="mobile-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 -z-10 bg-[#0B1018]/35 backdrop-blur-[2px] md:hidden"
+            />
+            <motion.div
+              key="mobile-drawer"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="mx-auto mt-2 max-w-6xl rounded-2xl border border-[#B7BBC4]/80 bg-white/98 p-3 shadow-2xl shadow-[#101826]/20 backdrop-blur-xl md:hidden dark:border-[#2E3745] dark:bg-[#121926]/98"
+            >
+              <div className="flex flex-col gap-0.5">
+                {links.map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex min-h-[42px] items-center rounded-xl px-3.5 text-sm font-medium transition ${
+                      activeSection === item.id
+                        ? 'bg-[#E6EBF1] font-semibold text-[#101826] dark:bg-[#222A3C] dark:text-white'
+                        : 'text-[#101826] hover:bg-[#F1F3F6] dark:text-[#E2E7EE] dark:hover:bg-[#222A3C]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <div className="mt-2 border-t border-[#E2E6EC] pt-3 dark:border-[#2E3745]">
+                  <div className="mb-2 px-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5A626D] dark:text-[#8FA9C7]">
+                    {UI_COPY.nav.downloadCv[lang]} (PDF)
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={atsCv}
+                      download={atsCv.split('/').pop()}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#101826] px-3 py-2 text-xs font-semibold text-white dark:bg-[#F2F4F7] dark:text-[#101826]"
+                    >
+                      <i className="fa-regular fa-file-pdf text-[11px]" />
+                      <span>{lang === 'en' ? 'No Photo' : 'Sans photo'}</span>
+                    </a>
+                    <a
+                      href={photoCv}
+                      download={photoCv.split('/').pop()}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#B7BBC4] bg-[#F1F3F6] px-3 py-2 text-xs font-semibold text-[#101826] dark:border-[#354E6E] dark:bg-[#161F2E] dark:text-[#F2F4F7]"
+                    >
+                      <i className="fa-regular fa-file-pdf text-[11px] text-[#354E6E] dark:text-[#7B97B8]" />
+                      <span>{lang === 'en' ? 'With Photo' : 'Avec photo'}</span>
+                    </a>
+                  </div>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>
