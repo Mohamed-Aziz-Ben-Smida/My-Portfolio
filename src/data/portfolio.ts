@@ -105,7 +105,7 @@ export const UI_COPY = {
   },
   bento: {
     eyebrow: { en: 'ENGINEERING SNAPSHOT', fr: 'APERÇU INGÉNIERIE' },
-    title: { en: 'Built across the full stack, from UI polish to Kubernetes GitOps.', fr: 'Du front-end soigné jusqu’au GitOps sous Kubernetes.' },
+    title: { en: 'Built across the full stack, from UI polish to Kubernetes GitOps', fr: 'Du front-end soigné jusqu’au GitOps sous Kubernetes' },
     pillarTitle: { en: 'Three Core Pillars', fr: 'Trois Piliers Techniques' },
     pillars: [
       {
@@ -169,7 +169,7 @@ export const UI_COPY = {
   },
   experience: {
     eyebrow: { en: 'CAREER TIMELINE', fr: 'PARCOURS PROFESSIONNEL' },
-    title: { en: 'From BI pipelines to full-stack & GitOps.', fr: 'De la BI au Full-Stack et GitOps.' },
+    title: { en: 'From BI pipelines to full-stack & GitOps', fr: 'De la BI au Full-Stack et GitOps' },
     subtitle: {
       en: 'Reverse-chronological record aligned with signed internship certificates and the PFE recommendation letter.',
       fr: 'Historique antéchronologique aligné avec l’attestation de stage signée et la lettre de recommandation.',
@@ -177,7 +177,7 @@ export const UI_COPY = {
   },
   credentials: {
     eyebrow: { en: 'EDUCATION, CREDENTIALS & LEADERSHIP', fr: 'FORMATION, CERTIFICATIONS & VIE ASSOCIATIVE' },
-    title: { en: 'Verified learning and community impact.', fr: 'Parcours vérifié et engagement associatif.' },
+    title: { en: 'Verified learning and community impact', fr: 'Parcours vérifié et engagement associatif' },
     educationTitle: { en: 'Education', fr: 'Formation' },
     certsTitle: { en: 'Certifications & Badges', fr: 'Certifications & Badges' },
     leadershipTitle: { en: 'Leadership & Associations', fr: 'Vie Associative' },
@@ -191,7 +191,7 @@ export const UI_COPY = {
   },
   contact: {
     eyebrow: { en: 'LET’S BUILD TOGETHER', fr: 'TRAVAILLONS ENSEMBLE' },
-    title: { en: 'Ready to join your engineering team.', fr: 'Prêt à rejoindre votre équipe technique.' },
+    title: { en: 'Ready to join your engineering team', fr: 'Prêt à rejoindre votre équipe technique' },
     subtitle: {
       en: 'Seeking a junior Software Engineer role (Full-Stack, DevOps/GitOps, or Applied AI) in Tunisia, Europe, or remote.',
       fr: 'À la recherche d’un premier poste en tant qu’Ingénieur Logiciel (Full-Stack, DevOps/GitOps ou IA appliquée) en Tunisie, en Europe ou en télétravail.',
@@ -308,7 +308,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'kalemni',
-    title: 'Kalemni / Ewsali',
+    title: 'Kalemni',
     subtitle: {
       en: 'Privacy-First Multi-Product QR Alert Platform (FR / EN / AR)',
       fr: 'Plateforme d’Alerte QR Multi-Produits Anonyme (FR / EN / AR)',
