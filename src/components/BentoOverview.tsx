@@ -99,7 +99,7 @@ export function BentoOverview({ lang }: { lang: Lang }) {
                 <i className="fa-solid fa-award" />
                 {copy.endorsementTag[lang]}
               </span>
-              <blockquote className="mt-3 text-sm leading-relaxed text-[#222A3C] dark:text-[#E2E7EE]">
+              <blockquote className="mt-3 text-justify text-sm leading-relaxed text-[#222A3C] sm:text-left dark:text-[#E2E7EE]">
                 {copy.endorsementQuote[lang]}
               </blockquote>
 

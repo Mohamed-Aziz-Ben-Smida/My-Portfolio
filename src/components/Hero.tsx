@@ -113,7 +113,7 @@ export function Hero({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-xl text-[15px] leading-relaxed text-[#2E3745] sm:text-lg lg:mt-4 dark:text-[#C5CAD3]"
+            className="max-w-xl text-justify text-[15px] leading-relaxed text-[#2E3745] sm:text-left sm:text-lg lg:mt-4 dark:text-[#C5CAD3]"
           >
             {PROFILE.tagline[lang]}
           </motion.p>

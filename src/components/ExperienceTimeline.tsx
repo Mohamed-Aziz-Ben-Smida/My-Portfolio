@@ -21,7 +21,7 @@ export function ExperienceTimeline({ lang }: { lang: Lang }) {
           <h2 className="mt-2.5 text-center font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl lg:text-left dark:text-white">
             {copy.title[lang]}
           </h2>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#5A626D] dark:text-[#9FA6B0]">
+          <p className="mt-3 max-w-sm text-justify text-sm leading-relaxed text-[#5A626D] sm:text-left dark:text-[#9FA6B0]">
             {copy.subtitle[lang]}
           </p>
         </div>
@@ -71,7 +71,7 @@ export function ExperienceTimeline({ lang }: { lang: Lang }) {
                     {item.bullets[lang].map((b, i) => (
                       <li key={i} className="flex items-start gap-2 text-xs leading-relaxed text-[#2E3745] sm:text-[13px] dark:text-[#C5CAD3]">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#354E6E] dark:bg-[#8FA9C7]" />
-                        <span>{b}</span>
+                        <span className="text-justify sm:text-left">{b}</span>
                       </li>
                     ))}
                   </ul>

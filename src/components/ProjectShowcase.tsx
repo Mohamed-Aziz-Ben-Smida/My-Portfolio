@@ -38,7 +38,7 @@ export function ProjectShowcase({
             <h2 className="mt-2.5 text-center font-display text-3xl font-bold tracking-tight text-[#101826] sm:text-4xl md:text-left dark:text-white">
               {copy.title[lang]}
             </h2>
-            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#5A626D] dark:text-[#9FA6B0]">
+            <p className="mt-2.5 max-w-xl text-justify text-sm leading-relaxed text-[#5A626D] sm:text-left dark:text-[#9FA6B0]">
               {copy.subtitle[lang]}
             </p>
           </motion.div>
@@ -109,7 +109,7 @@ export function ProjectShowcase({
                   <p className="mt-1 text-xs font-semibold text-[#354E6E] dark:text-[#8FA9C7]">
                     {project.subtitle[lang]}
                   </p>
-                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#5A626D] dark:text-[#9FA6B0]">
+                  <p className="mt-2.5 line-clamp-3 text-justify text-xs leading-relaxed text-[#5A626D] sm:text-left dark:text-[#9FA6B0]">
                     {project.summary[lang]}
                   </p>
 

@@ -37,7 +37,7 @@ export function ContactFooter({ lang }: { lang: Lang }) {
               <h2 className="mt-3 text-center font-display text-3xl font-bold tracking-tight text-white sm:text-left sm:text-5xl">
                 {copy.title[lang]}
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#CBD2DC] sm:text-base">
+              <p className="mt-4 text-justify text-sm leading-relaxed text-[#CBD2DC] sm:text-left sm:text-base">
                 {copy.subtitle[lang]}
               </p>
 

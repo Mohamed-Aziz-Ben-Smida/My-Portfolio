@@ -468,7 +468,7 @@ export function ProjectModal({
               )}
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-[#2E3745] dark:text-[#C5CAD3]">
+            <p className="mt-5 text-justify text-sm leading-relaxed text-[#2E3745] sm:text-left dark:text-[#C5CAD3]">
               {project.summary[lang]}
             </p>
 
@@ -480,7 +480,7 @@ export function ProjectModal({
                 {project.highlights[lang].map((h, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#101826] dark:text-[#E2E7EE]">
                     <i className="fa-solid fa-circle-check mt-1 text-xs text-[#354E6E] dark:text-[#8FA9C7]" />
-                    <span>{h}</span>
+                    <span className="text-justify sm:text-left">{h}</span>
                   </li>
                 ))}
               </ul>

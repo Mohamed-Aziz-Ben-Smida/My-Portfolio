@@ -177,7 +177,7 @@ export function TechMarquee({ lang }: { lang: Lang }) {
                 ? 'Core technologies I build and ship with.'
                 : 'Les technologies que je maîtrise en production.'}
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#5A626D] dark:text-[#9FA6B0]">
+            <p className="mt-2.5 text-justify text-sm leading-relaxed text-[#5A626D] sm:text-left dark:text-[#9FA6B0]">
               {lang === 'en'
                 ? 'Official ecosystem marks across Full-Stack platforms, GitOps CI/CD delivery, and Applied AI & BI workflows.'
                 : 'Écosystème complet couvrant le développement Full-Stack, le CI/CD GitOps, l’IA appliquée et la Business Intelligence.'}
