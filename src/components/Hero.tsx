@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Lang, PROFILE, UI_COPY } from '../data/portfolio';
 
@@ -16,6 +16,29 @@ export function Hero({
   const [roleIdx, setRoleIdx] = useState(0);
   const [clock, setClock] = useState('');
   const [chanceReply, setChanceReply] = useState<'pending' | 'yes' | 'no'>('pending');
+  const [cvOpen, setCvOpen] = useState(false);
+  const cvDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!cvOpen) return;
+    const handleClick = (e: MouseEvent) => {
+      if (cvDropdownRef.current && !cvDropdownRef.current.contains(e.target as Node)) {
+        setCvOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCvOpen(false);
+    };
+    document.addEventListener('mousedown', handleClick);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleClick);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [cvOpen]);
+
+  const photoCv = lang === 'en' ? PROFILE.cvFiles.enPhoto : PROFILE.cvFiles.frPhoto;
+  const atsCv = lang === 'en' ? PROFILE.cvFiles.enAts : PROFILE.cvFiles.frAts;
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -47,7 +70,7 @@ export function Hero({
   return (
     <section
       id="top"
-      className="relative flex min-h-[88vh] items-center overflow-hidden px-4 pb-10 pt-20 sm:px-6 sm:pt-24 lg:min-h-[92vh] lg:pb-12 lg:pt-28"
+      className="relative z-20 flex min-h-[88vh] items-center overflow-x-clip px-4 pb-10 pt-20 sm:px-6 sm:pt-24 lg:min-h-[92vh] lg:pb-12 lg:pt-28"
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-5 sm:gap-6 lg:grid-cols-[1.08fr_1fr] lg:grid-rows-[auto_auto] lg:gap-x-6 lg:gap-y-0">
         {/* Block A: Name, status badges & rotating role (top on mobile & desktop left-top) */}
@@ -161,14 +184,69 @@ export function Hero({
               <span>{UI_COPY.hero.exploreWork[lang]}</span>
               <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1" />
             </a>
-            <a
-              href={lang === 'en' ? PROFILE.cvFiles.enAts : PROFILE.cvFiles.frAts}
-              download={(lang === 'en' ? PROFILE.cvFiles.enAts : PROFILE.cvFiles.frAts).split('/').pop()}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-[#B7BBC4] bg-white px-4 py-3.5 text-sm font-semibold text-[#101826] shadow-sm transition hover:border-[#222A3C] hover:bg-[#F8F9FB] sm:flex-none sm:px-5 dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#F2F4F7] dark:hover:border-[#7B97B8]"
-            >
-              <i className="fa-solid fa-file-pdf text-[#354E6E] dark:text-[#7B97B8]" />
-              <span className="whitespace-nowrap">{lang === 'en' ? 'Download CV (PDF)' : 'Télécharger CV (PDF)'}</span>
-            </a>
+            <div className="relative flex-1 sm:flex-none" ref={cvDropdownRef}>
+              <button
+                type="button"
+                onClick={() => setCvOpen((v) => !v)}
+                aria-expanded={cvOpen}
+                aria-haspopup="menu"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#B7BBC4] bg-white px-3 py-3.5 text-[13px] font-semibold text-[#101826] shadow-sm transition hover:border-[#222A3C] hover:bg-[#F8F9FB] sm:w-auto sm:px-5 sm:text-sm dark:border-[#354E6E]/60 dark:bg-[#161F2E]/80 dark:text-[#F2F4F7] dark:hover:border-[#7B97B8]"
+              >
+                <i className="fa-solid fa-file-pdf text-[#354E6E] dark:text-[#7B97B8]" />
+                <span className="whitespace-nowrap">
+                  {lang === 'en' ? 'Download CV (PDF)' : 'Télécharger CV (PDF)'}
+                </span>
+                <i
+                  className={`fa-solid fa-chevron-down text-[10px] text-[#5A626D] transition-transform dark:text-[#8FA9C7] ${
+                    cvOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {cvOpen && (
+                  <motion.div
+                    role="menu"
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute left-0 top-full z-40 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#B7BBC4]/80 bg-white/98 p-1.5 shadow-2xl shadow-[#101826]/18 backdrop-blur-xl dark:border-[#2E3745] dark:bg-[#121926]/98"
+                  >
+                    <a
+                      role="menuitem"
+                      href={photoCv}
+                      download={photoCv.split('/').pop()}
+                      onClick={() => setCvOpen(false)}
+                      className="flex min-h-[46px] items-center gap-2.5 rounded-xl px-3 py-2 text-xs text-[#101826] transition hover:bg-[#F1F3F6] dark:text-[#E2E7EE] dark:hover:bg-[#222A3C]"
+                    >
+                      <i className="fa-regular fa-file-pdf w-4 text-center text-sm text-[#101826] dark:text-[#93B0D1]" />
+                      <div>
+                        <div className="font-semibold">{UI_COPY.nav.cvPhoto[lang]}</div>
+                        <div className="font-mono text-[10px] text-[#7B8288]">
+                          {UI_COPY.nav.cvPhotoMeta[lang]}
+                        </div>
+                      </div>
+                    </a>
+                    <a
+                      role="menuitem"
+                      href={atsCv}
+                      download={atsCv.split('/').pop()}
+                      onClick={() => setCvOpen(false)}
+                      className="flex min-h-[46px] items-center gap-2.5 rounded-xl px-3 py-2 text-xs text-[#101826] transition hover:bg-[#F1F3F6] dark:text-[#E2E7EE] dark:hover:bg-[#222A3C]"
+                    >
+                      <i className="fa-regular fa-file-lines w-4 text-center text-sm text-[#354E6E] dark:text-[#7B97B8]" />
+                      <div>
+                        <div className="font-semibold">{UI_COPY.nav.cvAts[lang]}</div>
+                        <div className="font-mono text-[10px] text-[#7B8288]">
+                          {UI_COPY.nav.cvAtsMeta[lang]}
+                        </div>
+                      </div>
+                    </a>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             <a
               href={PROFILE.linkedin}
               target="_blank"
