@@ -59,7 +59,7 @@ export function GitOpsPipelineSvg({ compact = false }: { compact?: boolean }) {
         Prometheus Metrics
       </text>
       <text x="160" y="113" textAnchor="middle" fill="#8FA9C7" fontSize="8" fontFamily="JetBrains Mono, monospace">
-        OCR (MuPDF + EasyOCR) · Gemini API · Embeddings
+        OCR (MuPDF + EasyOCR) · Gemini API
       </text>
     </svg>
   );
@@ -148,7 +148,7 @@ export function ProjectVisual({ project, lang = 'en' }: { project: ProjectItem; 
           <path d="M0 84 L48 79 L96 66 L144 61 L192 48 L240 42 L288 34 L360 22" fill="none" stroke="#F2F4F7" strokeWidth="1.4" className="flow-dash" />
         </svg>
         <div className="flex justify-between font-mono text-[10px] text-[#9FA6B0]">
-          <span>Web Workers</span>
+          <span>Live Scanner</span>
           <span>Slippage Engine</span>
           <span>Edge Proxy</span>
         </div>
@@ -161,7 +161,7 @@ export function ProjectVisual({ project, lang = 'en' }: { project: ProjectItem; 
       <div className="relative flex h-44 w-full flex-col justify-between overflow-hidden rounded-xl border border-[#222A3C] bg-[#0E1624] p-4 dark:border-[#2E3745]">
         <div className="flex items-center justify-between font-mono text-[10px] text-[#C5D3E3]">
           <span>MULTI-SUPPLIER ENGINE</span>
-          <span className="rounded bg-[#222A3C] px-2 py-0.5 text-[#F2F4F7]">180+ SKUs</span>
+          <span className="rounded bg-[#222A3C] px-2 py-0.5 text-[#F2F4F7]">3-API Sync</span>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {['Supplier A', 'Supplier B', 'Best Price'].map((label, i) => (
@@ -224,8 +224,8 @@ export function ProjectVisual({ project, lang = 'en' }: { project: ProjectItem; 
     return (
       <div className="relative flex h-44 w-full flex-col justify-between overflow-hidden rounded-xl border border-[#222A3C] bg-[#0E1624] p-4 dark:border-[#2E3745]">
         <div className="flex items-center justify-between font-mono text-[10px]">
-          <span className="text-[#C5D3E3]">CONSTELLATION DW · GIMSI</span>
-          <span className="rounded bg-[#222A3C] px-2 py-0.5 text-[#F2F4F7]">6 Facts</span>
+          <span className="text-[#C5D3E3]">B2B BI · FORECASTING</span>
+          <span className="rounded bg-[#222A3C] px-2 py-0.5 text-[#F2F4F7]">Sales KPI</span>
         </div>
         <div className="grid grid-cols-3 gap-1.5">
           {facts.map((f) => (
@@ -286,7 +286,7 @@ export function ProjectVisual({ project, lang = 'en' }: { project: ProjectItem; 
     'cv-module': { icon: 'fa-file-waveform', tag: 'PYPDF2 · PDFPLUMBER · GEMINI', accent: 'text-[#222A3C] border-[#B7BBC4]/60 bg-[#E6EBF1] dark:bg-[#0E1624] dark:text-[#C5D3E3] dark:border-[#2E3745]' },
     cipem: { icon: 'fa-book-open-reader', tag: 'MONGODB · EXPRESS · REACT · NODE', accent: 'text-[#222A3C] border-[#B7BBC4]/60 bg-[#E8ECEF] dark:bg-[#0E1624] dark:text-[#B7BBC4] dark:border-[#2E3745]' },
     orange: { icon: 'fa-database', tag: 'SQL SERVER · TALEND · POWER BI', accent: 'text-[#222A3C] border-[#B7BBC4]/60 bg-[#E6EBF1] dark:bg-[#0E1624] dark:text-[#C5D3E3] dark:border-[#2E3745]' },
-    kalemni: { icon: 'fa-qrcode', tag: 'WEBRTC · THREE.JS · SUPABASE RLS', accent: 'text-[#222A3C] border-[#B7BBC4]/60 bg-[#E6EBF1] dark:bg-[#0E1624] dark:text-[#C5D3E3] dark:border-[#2E3745]' },
+    kalemni: { icon: 'fa-qrcode', tag: 'QR · THREE.JS · SUPABASE RLS', accent: 'text-[#222A3C] border-[#B7BBC4]/60 bg-[#E6EBF1] dark:bg-[#0E1624] dark:text-[#C5D3E3] dark:border-[#2E3745]' },
     codzy: { icon: 'fa-graduation-cap', tag: 'ANGULAR 18 · SPRING BOOT · SSE', accent: 'text-[#222A3C] border-[#B7BBC4]/60 bg-[#DCE5EE] dark:bg-[#0E1624] dark:text-[#8FA9C7] dark:border-[#2E3745]' },
   };
   const info = metaMap[project.artwork];

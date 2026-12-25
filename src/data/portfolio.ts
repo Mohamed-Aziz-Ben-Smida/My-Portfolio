@@ -66,12 +66,34 @@ export const PROFILE = {
   location: { en: 'La Goulette, Tunis, Tunisia', fr: 'La Goulette, Tunis, Tunisie' },
   availability: { en: 'Open to Tunisia, Europe & Remote', fr: 'Disponible Tunisie, Europe & Télétravail' },
   roles: {
-    en: ['Full-Stack Engineer', 'DevOps & GitOps Engineer', 'Applied AI Engineer'],
-    fr: ['Ingénieur Full-Stack', 'Ingénieur DevOps & GitOps', 'Ingénieur IA Appliquée'],
+    en: ['Full Stack Engineer', 'DevOps & GitOps Engineer', 'Applied AI Engineer'],
+    fr: ['Ingénieur Full Stack', 'Ingénieur DevOps & GitOps', 'Ingénieur IA Appliquée'],
   },
   tagline: {
-    en: 'Computer Science Engineer (2025) turning complex requirements into production Full-Stack apps, automated GitOps pipelines, and applied AI workflows.',
-    fr: "Ingénieur en informatique (2025) concevant des plateformes Full-Stack en production, des pipelines GitOps automatisés et des workflows d'IA appliquée.",
+    en: 'Graduate Computer Science Engineer passionate about new technologies and innovation, rigorous, dynamic, and motivated. I bring solid skills in software development and data analysis gained through my academic training and professional internships. I aim to join a dynamic team where I can apply my knowledge, develop new skills, and actively contribute to high-impact technology projects.',
+    fr: 'Ingénieur en informatique diplômé, passionné par les nouvelles technologies et l’innovation, je suis rigoureux, dynamique et motivé. Je possède des compétences solides en développement logiciel et en analyse de données, acquises lors de ma formation et de mes stages professionnels. Je souhaite rejoindre une équipe dynamique où je pourrai mettre à profit mes connaissances, développer de nouvelles compétences et contribuer activement à des projets à fort enjeu technologique.',
+  },
+  taglineParts: {
+    en: [
+      { text: 'Graduate Computer Science Engineer', highlight: true },
+      { text: ' passionate about new technologies and innovation, ' },
+      { text: 'rigorous, dynamic, and motivated', highlight: true },
+      { text: '. I bring solid skills in ' },
+      { text: 'software development', highlight: true },
+      { text: ' and ' },
+      { text: 'data analysis', highlight: true },
+      { text: ' gained through my academic training and professional internships. I aim to join a dynamic team where I can apply my knowledge, develop new skills, and actively contribute to high-impact technology projects.' },
+    ],
+    fr: [
+      { text: 'Ingénieur en informatique diplômé', highlight: true },
+      { text: ', passionné par les nouvelles technologies et l’innovation, je suis ' },
+      { text: 'rigoureux, dynamique et motivé', highlight: true },
+      { text: '. Je possède des compétences solides en ' },
+      { text: 'développement logiciel', highlight: true },
+      { text: ' et en ' },
+      { text: 'analyse de données', highlight: true },
+      { text: ', acquises lors de ma formation et de mes stages professionnels. Je souhaite rejoindre une équipe dynamique où je pourrai mettre à profit mes connaissances, développer de nouvelles compétences et contribuer activement à des projets à fort enjeu technologique.' },
+    ],
   },
   cvFiles: {
     enPhoto: '/cv/Mohamed_Aziz_Ben_Smida_CV_EN_Photo.pdf',
@@ -94,7 +116,7 @@ export const UI_COPY = {
     cvPhoto: { en: 'CV with Photo', fr: 'CV avec photo' },
     cvPhotoMeta: { en: 'PDF · Classic Format', fr: 'PDF · Format classique' },
     cvAts: { en: 'CV without Photo', fr: 'CV sans photo' },
-    cvAtsMeta: { en: 'PDF · Text-Only Format', fr: 'PDF · Format texte seul' },
+    cvAtsMeta: { en: 'PDF · Text Only Format', fr: 'PDF · Format texte seul' },
   },
   hero: {
     exploreWork: { en: 'Explore Case Studies', fr: 'Explorer les projets' },
@@ -110,7 +132,7 @@ export const UI_COPY = {
     pillars: [
       {
         icon: 'fa-solid fa-layer-group',
-        label: { en: 'Full-Stack Engineering', fr: 'Ingénierie Full-Stack' },
+        label: { en: 'Full Stack Engineering', fr: 'Ingénierie Full Stack' },
         detail: { en: 'Angular 18, React, Spring Boot 3, FastAPI, Node.js, PostgreSQL, Supabase RLS.', fr: 'Angular 18, React, Spring Boot 3, FastAPI, Node.js, PostgreSQL, Supabase RLS.' },
         accent: 'amber',
       },
@@ -123,7 +145,7 @@ export const UI_COPY = {
       {
         icon: 'fa-solid fa-wand-magic-sparkles',
         label: { en: 'Applied AI & Data', fr: 'IA Appliquée & Données' },
-        detail: { en: 'Google Gemini API, semantic embeddings, OCR (EasyOCR, MuPDF, Tesseract), Power BI & DAX.', fr: 'Google Gemini API, embeddings sémantiques, OCR (EasyOCR, MuPDF, Tesseract), Power BI & DAX.' },
+        detail: { en: 'Google Gemini API, OCR (EasyOCR, MuPDF, Tesseract), Power BI & DAX.', fr: 'Google Gemini API, OCR (EasyOCR, MuPDF, Tesseract), Power BI & DAX.' },
         accent: 'emerald',
       },
     ],
@@ -157,7 +179,7 @@ export const UI_COPY = {
     },
     filters: [
       { id: 'all' as ProjectCategory, label: { en: 'All Projects', fr: 'Tous' } },
-      { id: 'fullstack' as ProjectCategory, label: { en: 'Full-Stack', fr: 'Full-Stack' } },
+      { id: 'fullstack' as ProjectCategory, label: { en: 'Full Stack', fr: 'Full Stack' } },
       { id: 'devops' as ProjectCategory, label: { en: 'DevOps & GitOps', fr: 'DevOps & GitOps' } },
       { id: 'ai-data' as ProjectCategory, label: { en: 'AI & Data', fr: 'IA & Données' } },
     ],
@@ -171,7 +193,7 @@ export const UI_COPY = {
     eyebrow: { en: 'CAREER TIMELINE', fr: 'PARCOURS PROFESSIONNEL' },
     title: { en: 'Professional experience', fr: 'Parcours professionnel' },
     subtitle: {
-      en: 'Reverse-chronological record aligned with signed internship certificates and the PFE recommendation letter.',
+      en: 'Reverse chronological record aligned with signed internship certificates and the PFE recommendation letter.',
       fr: 'Historique antéchronologique aligné avec l’attestation de stage signée et la lettre de recommandation.',
     },
   },
@@ -185,16 +207,16 @@ export const UI_COPY = {
     collapseDatacamp: { en: 'Hide Certificate IDs', fr: 'Masquer les identifiants' },
     verifyBadge: { en: 'Verify Badge', fr: 'Vérifier le badge' },
     linkedinNote: {
-      en: 'Soft-skills certificate archived for completeness (LinkedIn & Portfolio).',
-      fr: 'Certificat soft-skills conservé pour le portfolio & LinkedIn.',
+      en: 'Soft skills certificate archived for completeness (LinkedIn & Portfolio).',
+      fr: 'Certificat soft skills conservé pour le portfolio & LinkedIn.',
     },
   },
   contact: {
     eyebrow: { en: 'LET’S BUILD TOGETHER', fr: 'TRAVAILLONS ENSEMBLE' },
     title: { en: 'Ready to join your engineering team', fr: 'Prêt à rejoindre votre équipe technique' },
     subtitle: {
-      en: 'Seeking a junior Software Engineer role (Full-Stack, DevOps/GitOps, or Applied AI) in Tunisia, Europe, or remote.',
-      fr: 'À la recherche d’un premier poste en tant qu’Ingénieur Logiciel (Full-Stack, DevOps/GitOps ou IA appliquée) en Tunisie, en Europe ou en télétravail.',
+      en: 'Seeking a Software Engineer role (Full Stack, DevOps/GitOps, or Applied AI) in Tunisia, Europe, or remote.',
+      fr: 'À la recherche d’un poste d’Ingénieur Logiciel (Full Stack, DevOps/GitOps ou IA appliquée) en Tunisie, en Europe ou en télétravail.',
     },
     copyEmail: { en: 'Copy Email', fr: 'Copier l’email' },
     copied: { en: 'Email Copied!', fr: 'Email copié !' },
@@ -210,7 +232,7 @@ export interface TechItem {
   role: LocalizedText;
   category: Exclude<ProjectCategory, 'all'>;
   logo?: string;
-  customLogo?: 'gemini' | 'powerbi' | 'talend' | 'nexus' | 'webrtc' | 'easyocr';
+  customLogo?: 'gemini' | 'powerbi' | 'talend' | 'nexus' | 'easyocr';
   darkInvert?: boolean;
 }
 
@@ -229,7 +251,6 @@ export const TECH_STACK: TechItem[] = [
   { name: 'MongoDB', role: { en: 'NoSQL', fr: 'NoSQL' }, category: 'fullstack', logo: '/assets/tech/mongodb.svg' },
   { name: 'MySQL', role: { en: 'Database', fr: 'Base SQL' }, category: 'fullstack', logo: '/assets/tech/mysql.svg' },
   { name: 'Three.js', role: { en: '3D WebGL', fr: '3D WebGL' }, category: 'fullstack', logo: '/assets/tech/threejs.svg', darkInvert: true },
-  { name: 'WebRTC', role: { en: 'Live Camera', fr: 'Caméra Live' }, category: 'fullstack', customLogo: 'webrtc' },
 
   { name: 'Docker', role: { en: 'Containers', fr: 'Conteneurs' }, category: 'devops', logo: '/assets/tech/docker.svg' },
   { name: 'Kubernetes', role: { en: 'Orchestration', fr: 'Orchestration' }, category: 'devops', logo: '/assets/tech/kubernetes.svg' },
@@ -248,7 +269,6 @@ export const TECH_STACK: TechItem[] = [
   { name: 'Google Gemini', role: { en: 'LLM API', fr: 'API LLM' }, category: 'ai-data', customLogo: 'gemini' },
   { name: 'EasyOCR / MuPDF', role: { en: 'Doc Parsing', fr: 'OCR & PDF' }, category: 'ai-data', customLogo: 'easyocr' },
   { name: 'Streamlit', role: { en: 'AI Apps', fr: 'Apps IA' }, category: 'ai-data', logo: '/assets/tech/streamlit.svg' },
-  { name: 'scikit-learn', role: { en: 'ML / Forecast', fr: 'ML / Prédict.' }, category: 'ai-data', logo: '/assets/tech/scikitlearn.svg' },
   { name: 'Jupyter', role: { en: 'Notebooks', fr: 'Notebooks' }, category: 'ai-data', logo: '/assets/tech/jupyter.svg' },
   { name: 'Power BI', role: { en: 'DAX & BI', fr: 'DAX & BI' }, category: 'ai-data', customLogo: 'powerbi' },
   { name: 'Talend', role: { en: 'ETL Pipelines', fr: 'Pipelines ETL' }, category: 'ai-data', customLogo: 'talend' },
@@ -267,13 +287,13 @@ export const PROJECTS: ProjectItem[] = [
     year: '2025',
     context: { en: 'Engineering Thesis (PFE) · Digital Power Consulting', fr: 'PFE Cycle Ingénieur · Digital Power Consulting' },
     summary: {
-      en: 'End-to-end recruitment platform connecting ESN recruiters with candidates, powered by OCR/LLM CV parsing, multilingual semantic matching, legal document validation, and automated Kubernetes delivery via ArgoCD.',
+      en: 'End to end recruitment platform connecting ESN recruiters with candidates, powered by OCR/LLM CV parsing, multilingual semantic matching, legal document validation, and automated Kubernetes delivery via ArgoCD.',
       fr: 'Plateforme intelligente mettant en relation recruteurs ESN et candidats, intégrant parsing CV OCR/LLM, matching sémantique multilingue, validation légale et déploiement GitOps sur Kubernetes via ArgoCD.',
     },
     highlights: {
       en: [
         'Automated CV parsing combining MuPDF & EasyOCR extraction with Google Gemini API semantic analysis and summarization.',
-        'Multilingual embeddings & cosine-similarity ranking engine matching candidate profiles with missions and job offers.',
+        'Multilingual embeddings & cosine similarity ranking engine matching candidate profiles with missions and job offers.',
         'Automatic identification and validation of French/Tunisian legal and administrative documents (KBIS, RNE).',
         'Jenkins CI/CD pipelines running builds, tests, SonarQube analysis, Docker builds, and Nexus artifact storage.',
         'ArgoCD GitOps continuous deployment into Kubernetes with Ingress routing and Prometheus performance monitoring.',
@@ -310,31 +330,31 @@ export const PROJECTS: ProjectItem[] = [
     id: 'kalemni',
     title: 'Kalemni',
     subtitle: {
-      en: 'Privacy-First Multi-Product QR Alert Platform (FR / EN / AR)',
-      fr: 'Plateforme d’Alerte QR Multi-Produits Anonyme (FR / EN / AR)',
+      en: 'Privacy First Multi Product QR Alert Platform (FR / EN / AR)',
+      fr: 'Plateforme d’Alerte QR Multi Produits Anonyme (FR / EN / AR)',
     },
     category: ['fullstack', 'devops'],
     year: '2025–2026',
-    context: { en: 'CODZY Product · Full-Stack & VPS Deployment', fr: 'Produit CODZY · Full-Stack & Déploiement VPS' },
+    context: { en: 'CODZY Product · Full Stack & VPS Deployment', fr: 'Produit CODZY · Full Stack & Déploiement VPS' },
     summary: {
-      en: 'Unified privacy-preserving QR alert platform managing 5 smart products under 1 account (Object Stickers, Wallet/Keychains, SOS Bracelet, Pet Medal, Car Windshield) in FR, EN & RTL Arabic, with zero app install, masked phone numbers, live WebRTC camera proof, GPS pins, Private PDF Vault, and Three.js 3D previews.',
-      fr: 'Plateforme QR anonymisée réunissant 5 produits sous 1 compte unique (Stickers Objets, Carte/Porte-clés, Bracelet SOS, Médaille Animal, Pare-Brise Auto) en FR, EN et Arabe RTL, sans application ni exposition du numéro, avec photo caméra live WebRTC, GPS, Coffret PDF Privé et aperçus 3D Three.js.',
+      en: 'Unified privacy preserving QR alert platform managing 5 smart products under 1 account (Object Stickers, Wallet/Keychains, SOS Bracelet, Pet Medal, Car Windshield) in FR, EN & RTL Arabic, with zero app install, masked phone numbers, live camera proof, GPS pins, Private PDF Vault, and Three.js 3D previews.',
+      fr: 'Plateforme QR anonymisée réunissant 5 produits sous 1 compte unique (Stickers Objets, Carte/Porte clés, Bracelet SOS, Médaille Animal, Pare Brise Auto) en FR, EN et Arabe RTL, sans application ni exposition du numéro, avec photo caméra en direct, GPS, Coffret PDF Privé et aperçus 3D Three.js.',
     },
     highlights: {
       en: [
         '5 dynamic QR products under 1 account with tailored specs, dedicated alert forms, optional Public Notice toggle, and Private PDF Vault (scanned exclusively inside the owner space).',
-        'Hexagonal Spring Boot 3.3 (Java 17) backend with Actuator health endpoints, Google OAuth2 sign-in, and RFC 7807 structured error handling.',
-        'Angular 18+ standalone client (Signals, OnPush, EN / FR / RTL Arabic) featuring interactive 3D sticker previews (Three.js), isolated scan simulator (/sticker), and live WebRTC camera verification.',
-        'Supabase / PostgreSQL schema secured with Row-Level Security (RLS), masked WhatsApp/SMS alert logs (< 3s delivery), and automated Nginx VPS deployment.',
+        'Hexagonal Spring Boot 3.3 (Java 17) backend with Actuator health endpoints, Google OAuth2 sign in, and RFC 7807 structured error handling.',
+        'Angular 18+ standalone client (OnPush, EN / FR / RTL Arabic) featuring interactive 3D sticker previews (Three.js), isolated scan simulator (/sticker), and live camera verification.',
+        'Supabase / PostgreSQL schema secured with Row Level Security (RLS), masked WhatsApp/SMS alert logs (< 3s delivery), and automated Nginx VPS deployment.',
       ],
       fr: [
         '5 produits QR dynamiques sous 1 compte unique : fiches dédiées, formulaires d’alerte spécifiques, Notice Publique optionnelle et Coffret PDF Privé.',
         'Backend Spring Boot 3.3 (Java 17, architecture hexagonale) avec Actuator, authentification Google OAuth2 et gestion d’erreurs RFC 7807.',
-        'Frontend Angular 18+ standalone (Signals, OnPush, EN / FR / Arabe RTL), aperçus 3D Three.js, simulateur de scan (/sticker) et vérification caméra live WebRTC.',
+        'Frontend Angular 18+ standalone (OnPush, EN / FR / Arabe RTL), aperçus 3D Three.js, simulateur de scan (/sticker) et vérification caméra en direct.',
         'Base Supabase / PostgreSQL sécurisée par RLS, journal d’alertes WhatsApp/SMS anonymisées (< 3 s) et déploiement VPS Nginx automatisé.',
       ],
     },
-    stack: ['Angular 18', 'Spring Boot 3.3', 'Java 17', 'Three.js', 'WebRTC', 'Supabase (RLS)', 'PostgreSQL', 'Google OAuth2', 'Nginx', 'i18n FR/EN/AR'],
+    stack: ['Angular 18', 'Spring Boot 3.3', 'Java 17', 'Three.js', 'Supabase (RLS)', 'PostgreSQL', 'Google OAuth2', 'Nginx', 'i18n FR/EN/AR'],
     metricLabel: { en: 'Platform Scope', fr: 'Portée' },
     metricValue: '5 QR Products · FR/EN',
     artwork: 'kalemni',
@@ -372,22 +392,22 @@ export const PROJECTS: ProjectItem[] = [
     },
     category: ['fullstack'],
     year: '2025–2026',
-    context: { en: 'CODZY Product · EdTech Full-Stack', fr: 'Produit CODZY · EdTech Full-Stack' },
+    context: { en: 'CODZY Product · EdTech Full Stack', fr: 'Produit CODZY · EdTech Full Stack' },
     summary: {
-      en: 'Gamified learning platform for Tunisian high-school students (2nd, 3rd & Bac tracks) combining Derja lessons, story quests, a zero-install multi-language compiler (Python 3.12, Tunisian Algo + TDO, Web, MySQL & PHP), a 100% localStorage SQL viewer, and a 40-lesson interactive System Design simulator.',
-      fr: 'Plateforme d’apprentissage gamifiée pour les lycéens tunisiens (2e, 3e et Bac) réunissant cours en derja, quêtes interactives, compilateur multi-langages sans installation (Python 3.12, Algo tunisien + TDO, Web, MySQL et PHP), visualiseur SQL 100% localStorage et simulateur System Design de 40 leçons.',
+      en: 'Gamified learning platform for Tunisian high school students (2nd, 3rd & Bac tracks) combining Derja lessons, story quests, a zero install multi language compiler (Python 3.12, Tunisian Algo + TDO, Web, MySQL & PHP), a 100% localStorage SQL viewer, and a 40 lesson interactive System Design simulator.',
+      fr: 'Plateforme d’apprentissage gamifiée pour les lycéens tunisiens (2e, 3e et Bac) réunissant cours en derja, quêtes interactives, compilateur multi langages sans installation (Python 3.12, Algo tunisien + TDO, Web, MySQL et PHP), visualiseur SQL 100% localStorage et simulateur System Design de 40 leçons.',
     },
     highlights: {
       en: [
-        '40-lesson interactive System Design simulator across 7 modules (Core Concepts to Application Security) with animated traffic flows, CPU bars, P95 latency indicators, Replay/Pause, zoom, and Freestyle mode.',
-        'Zero-install online compiler supporting Python 3.12, Tunisian Algorithme notation (with TDO table helper & keyword quick-insert bar), HTML/CSS/JS, and MySQL/PHP backed by a 100% client-side localStorage SQL viewer.',
-        'Gamified Tunisian curriculum across 2nd, 3rd & Bac CS/Tech tracks: story quests (Karmoussa) with step-by-step runner and hints (0/3), XP & stars, daily streaks, mentor cards, chapter quizzes, and 11 exam-style challenges.',
-        'Spring Boot 3.4.5 REST API (Spring Security, JWT, Google/Microsoft OAuth2, SSE real-time sync), Angular 18 standalone frontend (OnPush, SCSS tokens), and PostgreSQL / Supabase persistence.',
+        '40 lesson interactive System Design simulator across 9 modules (Core Concepts to Application Security) with animated traffic flows, CPU bars, P95 latency indicators, Replay/Pause, zoom, and Freestyle mode.',
+        'Zero install online compiler supporting Python 3.12, Tunisian Algorithme notation (with TDO table helper & keyword quick insert bar), HTML/CSS/JS, and MySQL/PHP backed by a 100% client side localStorage SQL viewer.',
+        'Gamified Tunisian curriculum across 2nd, 3rd & Bac CS/Tech tracks: story quests (Karmoussa) with step by step runner and hints (0/3), XP & stars, daily streaks, mentor cards, chapter quizzes, and 11 exam style challenges.',
+        'Spring Boot 3.4.5 REST API (Spring Security, JWT, Google/Microsoft OAuth2, SSE real time sync), Angular 18 standalone frontend (OnPush, SCSS tokens), and PostgreSQL / Supabase persistence.',
       ],
       fr: [
-        'Simulateur System Design interactif de 40 leçons sur 7 modules (Core Concepts à Application Security) avec flux animés, barres CPU, latence P95, Replay/Pause, zoom et mode Freestyle.',
+        'Simulateur System Design interactif de 40 leçons sur 9 modules (Core Concepts à Application Security) avec flux animés, barres CPU, latence P95, Replay/Pause, zoom et mode Freestyle.',
         'Compilateur en ligne sans installation (Python 3.12, notation Algorithme tunisienne + table TDO, HTML/CSS/JS, MySQL/PHP) adossé à un visualiseur SQL 100% localStorage.',
-        'Parcours tunisien gamifié (2e, 3e et Bac Info/Tech) : quêtes interactives (Karmoussa) pas-à-pas avec indices (0/3), XP et étoiles, séries quotidiennes, mentor, quiz et 11 défis style examen.',
+        'Parcours tunisien gamifié (2e, 3e et Bac Info/Tech) : quêtes interactives (Karmoussa) pas à pas avec indices (0/3), XP et étoiles, séries quotidiennes, mentor, quiz et 11 défis style examen.',
         'API REST Spring Boot 3.4.5 (Spring Security, JWT, OAuth2 Google/Microsoft, synchro SSE temps réel), frontend Angular 18 standalone (OnPush, tokens SCSS) et PostgreSQL / Supabase.',
       ],
     },
@@ -397,7 +417,7 @@ export const PROJECTS: ProjectItem[] = [
     artwork: 'codzy',
     previewImage: '/assets/codzy-system-design.webp',
     galleryImages: [
-      { src: '/assets/codzy-system-design.webp', caption: { en: 'Interactive System Design Simulator: 40 Lessons, 7 Modules (Load Balancing & Health Checks)', fr: 'Simulateur System Design Interactif : 40 Leçons, 7 Modules (Load Balancing & Health Checks)' } },
+      { src: '/assets/codzy-system-design.webp', caption: { en: 'Interactive System Design Simulator: 40 Lessons, 9 Modules (Load Balancing & Health Checks)', fr: 'Simulateur System Design Interactif : 40 Leçons, 9 Modules (Load Balancing & Health Checks)' } },
       { src: '/assets/codzy-dashboard.webp', caption: { en: 'Student Dashboard: Daily Streak, Challenge & Tunisian Track Selector', fr: 'Tableau de Bord Élève : Série Quotidienne, Défi & Filières Tunisiennes' } },
       { src: '/assets/codzy-compiler.webp', caption: { en: 'Multi-Language Online Compiler: Python, Tunisian Algo (+ TDO), Web, MySQL & PHP', fr: 'Compilateur Multi-Langages : Python, Algo Tunisien (+ TDO), Web, MySQL & PHP' } },
       { src: '/assets/codzy-sql-viewer.webp', caption: { en: 'Client-Side SQL Database Viewer (100% localStorage, Seeded Demo Tables)', fr: 'Visualiseur SQL Client-Side (100% localStorage, Tables de Démo)' } },
@@ -412,33 +432,31 @@ export const PROJECTS: ProjectItem[] = [
     id: 'codtech-store',
     title: 'CODTECH Store',
     subtitle: {
-      en: 'End-to-End Digital License E-Commerce, D17 Checkout & Growth Engine',
-      fr: 'E-Commerce Multi-Fournisseurs, Paiement D17 & Acquisition Organique',
+      en: 'End to End Digital License E Commerce, D17 Checkout & Growth Engine',
+      fr: 'E Commerce Multi Fournisseurs, Paiement D17 & Acquisition Organique',
     },
     category: ['fullstack', 'devops'],
     year: '2025–2026',
-    context: { en: 'CODZY Product · Live E-Commerce & Growth', fr: 'Produit CODZY · E-Commerce Live & Growth' },
+    context: { en: 'CODZY Product · Live E Commerce & Growth', fr: 'Produit CODZY · E Commerce Live & Growth' },
     summary: {
-      en: 'Production Tunisian digital-license storefront combining a real-time 3-API wholesale comparator (180+ upstream SKUs), encrypted transport, D17 Mobile & voucher checkout, interactive WhatsApp/Telegram fulfillment, VPS hardening, and an automated video pipeline generating 50.3K organic TikTok views.',
-      fr: 'Boutique tunisienne en production combinant un comparateur temps réel de 3 API fournisseurs (180+ SKU), transport chiffré, paiement D17 Mobile & bons d’achat, validation WhatsApp/Telegram interactive, durcissement VPS et un pipeline vidéo générant 50,3 K vues organiques TikTok.',
+      en: 'Production Tunisian digital license storefront combining a real time 3 API wholesale comparator, encrypted transport, D17 Mobile & voucher checkout, interactive WhatsApp/Telegram fulfillment, and VPS hardening.',
+      fr: 'Boutique tunisienne en production combinant un comparateur temps réel de 3 API fournisseurs, transport chiffré, paiement D17 Mobile & bons d’achat, validation WhatsApp/Telegram interactive et durcissement VPS.',
     },
     highlights: {
       en: [
-        'Real-time multi-supplier aggregator (aggregator.js) comparing 3 upstream wholesale APIs (180+ SKUs) with manual-stock fallback, automated fulfillment state machine, store credits, claims service, and verified reviews.',
+        'Real time multi supplier aggregator (aggregator.js) comparing 3 upstream wholesale APIs with manual stock fallback, automated fulfillment state machine, store credits, claims service, and verified reviews.',
         'Native Tunisian checkout supporting D17 Mobile, Voucher / Store Credit balance lookup (/confirm-payment), promo codes, operating-hours gating, and interactive WhatsApp + Telegram admin approval buttons.',
-        'Security, reliability & ops: encrypted client-server data transport (secure_cipher.js), rate limiting, SSR SEO, PostgreSQL (pg), Nodemailer delivery, automated VPS deploy/hardening/backup scripts, and Puppeteer E2E QA suite.',
-        'Product growth & organic acquisition (@codtech.tn): built an automated motion-graphics video pipeline (edge-tts) driving 50.3K video views (95.2% For You reach, 31K top video, 229 shares, 623 likes, 272 followers).',
+        'Security, reliability & ops: encrypted client server data transport (secure_cipher.js), rate limiting, SSR SEO, PostgreSQL (pg), Nodemailer delivery, and automated VPS deploy/hardening/backup scripts.',
       ],
       fr: [
-        'Agrégateur multi-fournisseurs temps réel (aggregator.js) comparant 3 API de gros (180+ SKU) avec fallback stock manuel, machine à états d’exécution, avoirs, réclamations et avis vérifiés.',
+        'Agrégateur multi fournisseurs temps réel (aggregator.js) comparant 3 API de gros avec fallback stock manuel, machine à états d’exécution, avoirs, réclamations et avis vérifiés.',
         'Parcours tunisien complet : paiement D17 Mobile, suivi de commande & solde bon d’achat (/confirm-payment), codes promo, horaires d’ouverture et boutons d’approbation WhatsApp + Telegram.',
-        'Sécurité, fiabilité & ops : transport chiffré client-serveur (secure_cipher.js), rate limiting, SSR SEO, PostgreSQL (pg), Nodemailer, scripts VPS (déploiement, hardening, backup) et suite QA E2E Puppeteer.',
-        'Croissance organique (@codtech.tn) : pipeline vidéo motion graphics automatisé (edge-tts) générant 50,3 K vues (95,2 % Pour toi, vidéo top 31 K, 229 partages, 623 j’aime, 272 abonnés).',
+        'Sécurité, fiabilité & ops : transport chiffré client serveur (secure_cipher.js), rate limiting, SSR SEO, PostgreSQL (pg), Nodemailer et scripts VPS (déploiement, hardening, backup).',
       ],
     },
-    stack: ['Node.js', 'PostgreSQL', 'D17 Mobile', 'WhatsApp & Telegram', 'Nodemailer', 'AES Transport', 'SSR SEO', 'Puppeteer QA', 'VPS Hardening'],
-    metricLabel: { en: 'Live Traction', fr: 'Traction Live' },
-    metricValue: 'codtech.tn · 50.3K Views',
+    stack: ['Node.js', 'PostgreSQL', 'D17 Mobile', 'WhatsApp & Telegram', 'Nodemailer', 'AES Transport', 'SSR SEO', 'VPS Hardening'],
+    metricLabel: { en: 'Live Store', fr: 'Boutique Live' },
+    metricValue: 'codtech.tn · Live',
     artwork: 'codtech-store',
     previewImage: '/assets/codtech-store-hero.webp',
     galleryImages: [
@@ -447,44 +465,43 @@ export const PROJECTS: ProjectItem[] = [
       { src: '/assets/codtech-store-modal.webp', caption: { en: 'Product Details Modal, Delivery Format & Quantity Selector', fr: 'Fiche Produit, Mode de Livraison & Sélecteur de Quantité' } },
       { src: '/assets/codtech-store-checkout.webp', caption: { en: 'D17 Mobile, Store Credit Voucher & Promo Checkout Flow', fr: 'Paiement D17 Mobile, Bon d’Achat & Code Promo' } },
       { src: '/assets/codtech-store-tracking.webp', caption: { en: 'Order Tracking & Voucher Balance Lookup (/confirm-payment)', fr: 'Suivi de Commande & Solde Bon d’Achat (/confirm-payment)' } },
-      { src: '/assets/codtech-store-tiktok.webp', caption: { en: 'TikTok Studio Analytics (@codtech.tn): 50.3K Organic Views (95.2% FYP)', fr: 'TikTok Studio (@codtech.tn) : 50,3 K Vues Organiques (95,2 % Pour toi)' } },
     ],
     liveNote: {
-      en: 'Live production storefront at codtech.tn · 50.3K organic TikTok views (@codtech.tn).',
-      fr: 'Boutique en production sur codtech.tn · 50,3 K vues organiques TikTok (@codtech.tn).',
+      en: 'Live production storefront at codtech.tn.',
+      fr: 'Boutique en production sur codtech.tn.',
     },
   },
   {
     id: 'ai-quant-scanner',
     title: 'Trading Indicator',
     subtitle: {
-      en: 'AI-Powered Crypto Market & Strategy Dashboard',
+      en: 'AI Powered Crypto Market & Strategy Dashboard',
       fr: 'Tableau de Bord Crypto & Stratégies IA',
     },
     category: ['ai-data', 'fullstack'],
     year: '2026',
-    context: { en: 'Independent Project · Full-Stack & AI', fr: 'Projet Indépendant · Full-Stack & IA' },
+    context: { en: 'Independent Project · Full Stack & AI', fr: 'Projet Indépendant · Full Stack & IA' },
     summary: {
-      en: 'Full-stack institutional crypto futures terminal scanning 150 to 250 perpetual pairs (520+ universe) via Web Workers, pairing a 3-tier Node.js, Netlify & Cloudflare gateway with Supabase PostgreSQL, a 7-agent Google Gemini AI consensus committee, an interactive Strategy Knowledge Graph, TradingView multi-chart grids, historical backtesting, and live SEC 8-K / NLP sentiment feeds.',
-      fr: 'Terminal crypto futures 3 tiers scannant 150 à 250 paires perpétuelles (univers 520+) via Web Workers : passerelle Node.js, Netlify & Cloudflare, Supabase PostgreSQL, comité multi-agents Google Gemini (7 agents), graphe de connaissances interactif, grille multi-graphes TradingView, backtesting historique et flux SEC 8-K / NLP.',
+      en: 'Full stack institutional crypto futures terminal scanning 100 to 150 perpetual pairs (520+ universe), pairing a 3 tier Node.js, Netlify & Cloudflare gateway with Supabase PostgreSQL, a 7 agent Google Gemini AI consensus committee, an interactive Strategy Knowledge Graph, TradingView multi chart grids, historical backtesting, and live SEC 8-K / NLP sentiment feeds.',
+      fr: 'Terminal crypto futures 3 tiers scannant 100 à 150 paires perpétuelles (univers 520+) : passerelle Node.js, Netlify & Cloudflare, Supabase PostgreSQL, comité multi agents Google Gemini (7 agents), graphe de connaissances interactif, grille multi graphes TradingView, backtesting historique et flux SEC 8-K / NLP.',
     },
     highlights: {
       en: [
-        'TradingAgents AI War Room (Google Gemini API, Gemini 3.5 Flash Lite): 7-agent consensus pipeline ported from TauricResearch/TradingAgents with 4 parallel analysts, 2-round dialectic Bull vs Bear debate, adversarial Risk Council audit, and binding Portfolio Manager directive across 7 live data feeds (K-Lines, Funding, L2 Depth, SEC 8-K, Polymarket, FRED macro, Fear & Greed).',
-        '3-tier architecture (24 nodes · 26 relations) uniting a 9-page SPA (Web Workers & TradingView 6-timeframe multi-chart grid: 15m/30m/1h/4h/1d/1w), Node.js / Netlify Functions / Cloudflare Pages edge proxies with TTL caching, and Supabase PostgreSQL 15 (eu-west-1).',
-        'Interactive Strategy Knowledge Graph (32 nodes, 5 layers) connecting Binance Futures K-lines, indicators (EMA, RSI, MACD, Bollinger, ATR, ADX, DMI), Regime FSM states, alpha engines, and an RL risk governor with maker post-only routing.',
-        'Historical Backtest Engine (0.04% taker fee + 0.02% slippage, equity curve, drawdown, Sharpe, profit factor, logic attribution), L2 order-book slippage modeling, and live Signal Verifier / Accuracy Oracle.',
+        'TradingAgents AI War Room (Google Gemini API, Gemini 3.5 Flash Lite): 7 agent consensus pipeline ported from TauricResearch/TradingAgents with 4 parallel analysts, 2 round dialectic Bull vs Bear debate, adversarial Risk Council audit, and binding Portfolio Manager directive across 7 live data feeds (K Lines, Funding, L2 Depth, SEC 8-K, Polymarket, FRED macro, Fear & Greed).',
+        '3 tier architecture (24 nodes · 26 relations) uniting a 9 page SPA (TradingView 6 timeframe multi chart grid: 15m/30m/1h/4h/1d/1w), Node.js / Netlify Functions / Cloudflare Pages edge proxies with TTL caching, and Supabase PostgreSQL 15 (eu-west-1).',
+        'Interactive Strategy Knowledge Graph (32 nodes, 5 layers) connecting Binance Futures K lines, indicators (EMA, RSI, MACD, Bollinger, ATR, ADX, DMI), Regime FSM states, alpha engines, and an RL risk governor with maker post only routing.',
+        'Historical Backtest Engine (0.04% taker fee + 0.02% slippage, equity curve, drawdown, Sharpe, profit factor, logic attribution), L2 order book slippage modeling, and live Signal Verifier / Accuracy Oracle.',
       ],
       fr: [
-        'TradingAgents AI War Room (Google Gemini API, Gemini 3.5 Flash Lite) : pipeline multi-agents (7 agents) inspiré de TauricResearch/TradingAgents avec 4 analystes parallèles, débat dialectique Bull vs Bear en 2 rounds, comité de risque contradictoire et directive finale Portfolio Manager sur 7 flux live (K-Lines, Funding, L2, SEC 8-K, Polymarket, macro FRED, Fear & Greed).',
-        'Architecture 3 tiers (24 nœuds · 26 relations) combinant une SPA à 9 modules (Web Workers & grille TradingView 6 unités : 15m/30m/1h/4h/1d/1w), des proxies Node.js / Netlify Functions / Cloudflare Pages avec cache TTL et Supabase PostgreSQL 15 (eu-west-1).',
+        'TradingAgents AI War Room (Google Gemini API, Gemini 3.5 Flash Lite) : pipeline multi agents (7 agents) inspiré de TauricResearch/TradingAgents avec 4 analystes parallèles, débat dialectique Bull vs Bear en 2 rounds, comité de risque contradictoire et directive finale Portfolio Manager sur 7 flux live (K Lines, Funding, L2, SEC 8-K, Polymarket, macro FRED, Fear & Greed).',
+        'Architecture 3 tiers (24 nœuds · 26 relations) combinant une SPA à 9 modules (grille TradingView 6 unités : 15m/30m/1h/4h/1d/1w), des proxies Node.js / Netlify Functions / Cloudflare Pages avec cache TTL et Supabase PostgreSQL 15 (eu-west-1).',
         'Graphe de connaissances interactif (32 nœuds, 5 couches) reliant les flux Binance Futures, indicateurs (EMA, RSI, MACD, Bollinger, ATR, ADX, DMI), automate de régimes (FSM), moteurs alpha et gouverneur de risque RL.',
         'Backtesting historique (frais taker 0,04 % + slippage 0,02 %, équité, drawdown, Sharpe, profit factor, attribution), slippage L2 et vérificateur de signaux / oracle de calibration.',
       ],
     },
-    stack: ['JavaScript', 'Web Workers', 'Google Gemini API', 'Multi-Agent AI', 'Node.js', 'Netlify Functions', 'Cloudflare Pages', 'Supabase', 'PostgreSQL', 'TradingView', 'NLP Sentiment'],
+    stack: ['JavaScript', 'Google Gemini API', 'Multi Agent AI', 'Node.js', 'Netlify Functions', 'Cloudflare Pages', 'Supabase', 'PostgreSQL', 'TradingView', 'NLP Sentiment'],
     metricLabel: { en: 'Live Scanner', fr: 'Scanner Live' },
-    metricValue: '150–250 Pairs · 7 Agents',
+    metricValue: '100 to 150 Pairs · 7 Agents',
     artwork: 'quant',
     previewImage: '/assets/quant-signal.webp',
     galleryImages: [
@@ -510,18 +527,18 @@ export const PROJECTS: ProjectItem[] = [
     year: '2024',
     context: { en: 'Summer Internship · Digital Power Consulting', fr: 'Stage d’été · Digital Power Consulting' },
     summary: {
-      en: 'Built and compared two PDF CV-extraction architectures for DPC: a generative AI pipeline (Streamlit + PyPDF2 + Gemini Pro returning structured JSON) and a deterministic Flask parser (pdfplumber + 18 modular regex & keyword extractors).',
+      en: 'Built and compared two PDF CV extraction architectures for DPC: a generative AI pipeline (Streamlit + PyPDF2 + Gemini Pro returning structured JSON) and a deterministic Flask parser (pdfplumber + 18 modular regex & keyword extractors).',
       fr: 'Conception et comparaison de deux approches d’extraction de CV PDF chez DPC : un pipeline IA générative (Streamlit + PyPDF2 + Gemini Pro vers JSON structuré) et un parseur Flask déterministe (pdfplumber + 18 extracteurs regex et dictionnaires).',
     },
     highlights: {
       en: [
-        'Track 1 (LLM / Generative AI): PyPDF2 multi-page extraction feeding Google Gemini Pro (google.generativeai) to return structured JSON fields (dates, client, team composition, role, tech environment) in a Streamlit UI.',
+        'Track 1 (LLM / Generative AI): PyPDF2 multi page extraction feeding Google Gemini Pro (google.generativeai) to return structured JSON fields (dates, client, team composition, role, tech environment) in a Streamlit UI.',
         'Track 2 (Deterministic Python): Flask 3.0.2 web app powered by pdfplumber and 18 modular extraction functions (resumeparser.py) using regex patterns and curated keyword dictionaries.',
         'Extracted emails, phone numbers, languages, programming & markup languages, databases, APIs, OS, design patterns, architectures, methodologies, and tools, laying the foundation for the Find Me PFE pipeline.',
       ],
       fr: [
-        'Approche 1 (IA Générative / LLM) : extraction multi-pages PyPDF2 + Google Gemini Pro (google.generativeai) retournant un JSON structuré (dates, client, équipe, rôle, environnement) dans Streamlit.',
-        'Approche 2 (Python Déterministe) : application Flask 3.0.2 avec pdfplumber et 18 fonctions modulaires (resumeparser.py) basées sur des regex et listes de mots-clés spécialisées.',
+        'Approche 1 (IA Générative / LLM) : extraction multi pages PyPDF2 + Google Gemini Pro (google.generativeai) retournant un JSON structuré (dates, client, équipe, rôle, environnement) dans Streamlit.',
+        'Approche 2 (Python Déterministe) : application Flask 3.0.2 avec pdfplumber et 18 fonctions modulaires (resumeparser.py) basées sur des regex et listes de mots clés spécialisées.',
         'Détection d’emails, téléphones, langues, langages, bases de données, APIs, OS, design patterns, architectures, méthodologies et outils (base directe du pipeline PFE Find Me).',
       ],
     },
@@ -537,7 +554,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'cipem-lms',
-    title: 'CIPEM E-Learning Portal',
+    title: 'CIPEM E Learning Portal',
     subtitle: {
       en: 'Bilingual Course & Multimedia Management (MERN)',
       fr: 'Gestion de Cours & Médias Bilingue (MERN)',
@@ -546,13 +563,13 @@ export const PROJECTS: ProjectItem[] = [
     year: '2023',
     context: { en: 'Internship · CIPEM Tunisia', fr: 'Stage · CIPEM Tunisie' },
     summary: {
-      en: 'Extended a MERN-stack training platform with responsive course, user, and multimedia (PDF, video) management modules tailored for bilingual French and English learners.',
+      en: 'Extended a MERN stack training platform with responsive course, user, and multimedia (PDF, video) management modules tailored for bilingual French and English learners.',
       fr: 'Extension d’une plateforme de formation MERN avec gestion des cours, utilisateurs et médias (PDF, vidéo), adaptée aux utilisateurs francophones et anglophones.',
     },
     highlights: {
       en: [
         'Implemented course, user, and multimedia content workflows (PDF & video) with smooth performance.',
-        'Adapted UI and content flows for bilingual English- and French-speaking audiences.',
+        'Adapted UI and content flows for bilingual English- and French speaking audiences.',
       ],
       fr: [
         'Développement de la gestion des cours, utilisateurs et contenus PDF/vidéo.',
@@ -570,33 +587,31 @@ export const PROJECTS: ProjectItem[] = [
     id: 'orange-dwh',
     title: 'Orange B2B BI & Forecasting',
     subtitle: {
-      en: 'Constellation Data Warehouse, Talend ETL, Power BI & Python Forecasting',
-      fr: 'Data Warehouse en Constellation, ETL Talend, Power BI & Prédiction Python',
+      en: 'B2B Data Warehouse, Sales Team Performance Dashboards & Forecasting',
+      fr: 'Entrepôt de Données B2B, Suivi de Rendement Commercial & Prédiction',
     },
     category: ['ai-data'],
     year: '2022',
     context: { en: "Bachelor's Thesis (PFE) · Orange Tunisia", fr: 'PFE Licence Big Data · Orange Tunisie' },
     summary: {
-      en: 'End-to-end B2B commercial analytics platform built with GIMSI methodology: a 6-fact-table constellation warehouse in SQL Server fed by Talend Open Studio ETL, 7 Power BI lifecycle dashboards, and Python time-series revenue forecasting.',
-      fr: 'Solution décisionnelle B2B conçue selon la méthode GIMSI : entrepôt en constellation (6 tables de faits) sous SQL Server alimenté par Talend Open Studio, 7 tableaux de bord Power BI et prédiction temporelle sous Python.',
+      en: 'Designed a B2B data warehouse, built business intelligence dashboards to track sales team performance, and developed sales forecasting models.',
+      fr: 'Conception d’un entrepôt de données B2B, réalisation de tableaux de bord décisionnels pour suivre le rendement des équipes commerciales et modélisation prédictive des ventes.',
     },
     highlights: {
       en: [
-        'Designed a 6-fact-table constellation schema in Microsoft SQL Server covering the full B2B lifecycle: meetings, mobile pipe, data pipe, churn/resiliation, suspensions, and commercial targets.',
-        'Built Talend Open Studio ETL pipelines (tMap, tUnite, tUniqRow) cleansing and deduplicating multi-source Excel datasets into dimensional tables.',
-        'Delivered Power BI dashboards tracking team activity, regional mobile/broadband/VoIP sales, suspensions, and churn root causes.',
-        'Evaluated AR vs. Moving Average (MA) time-series forecasting models in Python / Jupyter (scikit-learn), selecting MA (RMSE 7,555 vs. 9,556 for AR).',
+        'Structured a B2B data warehouse centralizing commercial activity, sales pipelines, suspensions, and churn records.',
+        'Built business intelligence dashboards to help managers monitor sales team performance across regions and services.',
+        'Developed sales forecasting models to anticipate future revenue trends and support decision-making.',
       ],
       fr: [
-        'Conception d’un modèle en constellation (6 tables de faits) sous SQL Server couvrant tout le cycle B2B : rendez-vous, pipe mobile, pipe data, résiliation, suspension et objectifs.',
-        'Pipelines ETL Talend Open Studio (tMap, tUnite, tUniqRow) pour nettoyer, unifier et dédoublonner les sources Excel vers les dimensions.',
-        'Tableaux de bord Power BI couvrant l’activité équipe, les ventes mobile/broadband/VoIP par gouvernorat, les suspensions et les motifs de résiliation.',
-        'Comparaison de modèles temporels AR vs Moyenne Mobile (MA) sous Python / Jupyter (scikit-learn) : MA retenu (RMSE 7 555 vs 9 556 pour AR).',
+        'Conception d’un entrepôt de données B2B centralisant l’activité commerciale, les ventes, les suspensions et les résiliations.',
+        'Réalisation de tableaux de bord décisionnels permettant de suivre le rendement des équipes commerciales par région et service.',
+        'Développement de modèles prédictifs des ventes pour anticiper l’évolution du chiffre d’affaires.',
       ],
     },
-    stack: ['SQL Server (SSMS)', 'Talend Open Studio', 'Power BI', 'Python', 'Jupyter', 'scikit-learn', 'GIMSI', 'Star/Constellation Schema'],
-    metricLabel: { en: 'Data Architecture', fr: 'Architecture' },
-    metricValue: '6 Fact Tables · GIMSI',
+    stack: ['Business Intelligence', 'Data Warehouse', 'ETL', 'Dashboards', 'Sales Forecasting'],
+    metricLabel: { en: 'Focus', fr: 'Objectif' },
+    metricValue: 'Sales Performance · BI',
     artwork: 'orange',
     previewImage: '/assets/orange-powerbi-churn.webp',
     galleryImages: [
@@ -609,7 +624,7 @@ export const PROJECTS: ProjectItem[] = [
       { src: '/assets/orange-forecast-metrics.webp', caption: { en: 'Model Evaluation Metrics: MA Selected (RMSE 7,554.90 vs 9,556.17 AR)', fr: 'Évaluation des Modèles : MA Retenu (RMSE 7 554,90 vs 9 556,17 AR)' } },
     ],
     liveNote: {
-      en: '7 curated PII-free slides extracted from the 44-page thesis deck; client- and employee-level views omitted intentionally (NDA hygiene).',
+      en: '7 curated PII free slides extracted from the 44 page thesis deck; client- and employee level views omitted intentionally (NDA hygiene).',
       fr: '7 diapositives sélectionnées sans données personnelles issues du mémoire (44 pages) ; vues nominatives omises (NDA).',
     },
   },
@@ -618,38 +633,38 @@ export const PROJECTS: ProjectItem[] = [
 export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'freelance',
-    role: { en: 'Freelance Software Engineer (CODTECH)', fr: 'Ingénieur Logiciel Freelance (CODTECH)' },
+    role: { en: 'Freelance Software Engineer & Builder', fr: 'Ingénieur Logiciel Freelance & Créateur' },
     company: 'Independent',
-    location: { en: 'Remote · Tunisia', fr: 'Télétravail · Tunisie' },
+    location: { en: 'Tunisia', fr: 'Tunisie' },
     period: { en: 'Aug 2025 – Present', fr: 'août 2025 – présent' },
     type: { en: 'Freelance / Product', fr: 'Freelance / Produits' },
     bullets: {
       en: [
-        'Shipped Kalemni (QR vehicle alert with WebRTC, Three.js, Spring Boot 3.3, Supabase RLS, Nginx VPS).',
-        'Engineered CodLearn (gamified EdTech platform with 40-lesson System Design simulator, 5-language compiler, localStorage SQL viewer, Angular 18, Spring Boot 3.4, JWT/OAuth2, SSE).',
-        'Built CODTECH Store (180+ digital products, multi-supplier engine, D17/Flouci, WhatsApp admin).',
-        'Built Trading Indicator (150–250 crypto pairs, 7-agent Gemini AI committee, Web Workers, Netlify & Cloudflare edge proxies).',
+        'Kalemni (QR Alert Platform): Built a web app letting anyone report a lost item, pet, or parked car by scanning a QR code, sending an instant WhatsApp alert with a live photo and GPS location without exposing the owner’s phone number (5 products, FR/EN/AR, spam protection).',
+        'CodLearn (Interactive Learning): Built a gamified coding platform with a visual system design simulator (40 lessons, 9 modules) and built in code runner (Python, Algorithms, SQL, PHP, HTML/CSS/JS) directly in the browser.',
+        'CODTECH Store (codtech.tn): Launched an online store selling software licenses that automatically compares 3 suppliers, with local checkout (D17/Flouci) and WhatsApp order tracking.',
+        'Trading Indicator (Crypto Analysis): Built a real time market analysis tool tracking 100 to 150 cryptocurrencies, combining AI assisted trade reviews, risk simulation, and live economic news.',
       ],
       fr: [
-        'Kalemni : alerte QR véhicule anonyme (WebRTC, Three.js, Spring Boot 3.3, Supabase RLS, VPS Nginx).',
-        'CodLearn : EdTech gamifiée avec simulateur System Design (40 leçons), compilateur 5 langages, SQL localStorage (Angular 18, Spring Boot 3.4, JWT/OAuth2, SSE).',
-        'CODTECH Store : e-commerce 180+ produits, comparateur multi-fournisseurs, D17/Flouci, WhatsApp.',
-        'Trading Indicator : 150–250 paires crypto, comité Gemini 7 agents, Web Workers, Netlify & Cloudflare.',
+        'Kalemni (Alertes QR) : Création d’une application permettant de signaler un objet perdu, un animal ou un véhicule par simple scan QR, avec alerte WhatsApp (photo en direct et position GPS) sans exposer le numéro du propriétaire (5 produits, FR/EN/AR, antispam).',
+        'CodLearn (Apprentissage du code) : Création d’une plateforme éducative ludique avec simulateur visuel d’architecture (40 leçons, 9 modules) et exécution de code (Python, Algorithmique, SQL, PHP, HTML/CSS/JS) directement dans le navigateur.',
+        'CODTECH Store (codtech.tn) : Lancement d’une boutique en ligne de licences logicielles comparant automatiquement 3 fournisseurs, avec paiement local (D17/Flouci) et suivi WhatsApp.',
+        'Trading Indicator (Analyse crypto) : Développement d’une plateforme d’aide à la décision suivant 100 à 150 cryptomonnaies en temps réel, avec analyse IA, simulation de scénarios de risque et actualités économiques.',
       ],
     },
     stack: ['Angular 18', 'Spring Boot 3', 'Node.js', 'PostgreSQL', 'Supabase', 'Nginx', 'Gemini API'],
   },
   {
     id: 'dpc-pfe',
-    role: { en: 'Full-Stack, AI & DevOps Engineering Intern (PFE: “Find Me”)', fr: 'Stagiaire Ingénieur Full-Stack, IA & DevOps (PFE : « Find Me »)' },
+    role: { en: 'Full Stack, AI & DevOps Engineering Intern (PFE “Find Me”)', fr: 'Stagiaire Ingénieur Full Stack, IA & DevOps (PFE « Find Me »)' },
     company: 'Digital Power Consulting',
     location: { en: 'Tunis, Tunisia', fr: 'Tunis, Tunisie' },
-    period: { en: '28 Jan 2025 – 28 Jul 2025', fr: '28 janv. 2025 – 28 juil. 2025' },
+    period: { en: 'Jan 2025 – Jul 2025', fr: 'janv. 2025 – juil. 2025' },
     type: { en: 'Signed PFE', fr: 'PFE Signé' },
     bullets: {
       en: [
         'Engineered Find Me, an ESN recruitment platform using Angular, Spring Boot, FastAPI, and PostgreSQL.',
-        'Built OCR + Gemini CV parsing, multilingual semantic embeddings with cosine-similarity matching, and KBIS/RNE validation.',
+        'Built OCR + Gemini CV parsing, multilingual semantic embeddings with cosine similarity matching, and KBIS/RNE validation.',
         'Automated CI/CD & GitOps deployment with Jenkins, SonarQube, Nexus, Docker, Kubernetes (Ingress), ArgoCD, and Prometheus.',
       ],
       fr: [
@@ -669,7 +684,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     type: { en: 'Internship', fr: 'Stage' },
     bullets: {
       en: [
-        'Built two CV-parsing pipelines: an LLM extractor (Streamlit, PyPDF2, Google Gemini Pro → structured JSON) and a deterministic parser (Flask 3.0, pdfplumber, 18 regex/dictionary functions).',
+        'Built two CV parsing pipelines: an LLM extractor (Streamlit, PyPDF2, Google Gemini Pro → structured JSON) and a deterministic parser (Flask 3.0, pdfplumber, 18 regex/dictionary functions).',
       ],
       fr: [
         'Développement de deux parseurs de CV PDF : pipeline LLM (Streamlit, PyPDF2, Google Gemini Pro → JSON) et parseur déterministe (Flask 3.0, pdfplumber, 18 fonctions regex/dictionnaires).',
@@ -679,7 +694,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     id: 'cipem',
-    role: { en: 'Full-Stack Web Development Intern', fr: 'Stagiaire Développement Web Full-Stack' },
+    role: { en: 'Full Stack Web Development Intern', fr: 'Stagiaire Développement Web Full Stack' },
     company: 'CIPEM',
     location: { en: 'Tunisia', fr: 'Tunisie' },
     period: { en: 'Jun 2023 – Aug 2023', fr: 'juin 2023 – août 2023' },
@@ -698,10 +713,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: { en: 'Feb 2022 – May 2022', fr: 'fév. 2022 – mai 2022' },
     type: { en: 'PFE · BI', fr: 'PFE · BI' },
     bullets: {
-      en: ['Built a 6-fact-table constellation warehouse (SQL Server, GIMSI), Talend Open Studio ETL pipelines, Power BI B2B dashboards, and Python AR/MA revenue forecasting (MA selected: RMSE 7,555 vs 9,556).'],
-      fr: ['Entrepôt en constellation à 6 tables de faits (SQL Server, GIMSI), ETL Talend Open Studio, dashboards Power BI B2B et prédiction Python AR/MA (MA retenu : RMSE 7 555 vs 9 556).'],
+      en: ['Designed a B2B data warehouse, built business intelligence dashboards to track sales team performance, and developed sales forecasting models.'],
+      fr: ['Conception d’un entrepôt de données B2B, réalisation de tableaux de bord décisionnels pour suivre le rendement des équipes commerciales et modélisation prédictive des ventes.'],
     },
-    stack: ['SQL Server', 'Talend', 'Power BI', 'Python', 'scikit-learn'],
+    stack: ['BI', 'Data Warehouse', 'ETL', 'Forecasting'],
   },
 ];
 

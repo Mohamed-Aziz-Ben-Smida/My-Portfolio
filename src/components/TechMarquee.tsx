@@ -48,15 +48,6 @@ function CustomTechLogo({ kind }: { kind: NonNullable<TechItem['customLogo']> })
           <circle cx="16" cy="16" r="3.4" fill="#FFFFFF" />
         </svg>
       );
-    case 'webrtc':
-      return (
-        <svg viewBox="0 0 32 32" className="h-9 w-9" aria-hidden="true">
-          <circle cx="16" cy="9.5" r="5" fill="#F4B400" fillOpacity="0.88" />
-          <circle cx="10.2" cy="19.5" r="5" fill="#DB4437" fillOpacity="0.86" />
-          <circle cx="21.8" cy="19.5" r="5" fill="#0F9D58" fillOpacity="0.86" />
-          <circle cx="16" cy="16" r="4.2" fill="#4285F4" stroke="#FFFFFF" strokeWidth="1.6" />
-        </svg>
-      );
     case 'easyocr':
       return (
         <svg viewBox="0 0 32 32" className="h-9 w-9" aria-hidden="true">
